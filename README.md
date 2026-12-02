@@ -10,14 +10,14 @@ Version 2 (major project) turns the original frontend prototype into a full-stac
 
 | What | Link |
 |---|---|
-| 🌐 **Live website** (frontend, GitHub Pages) | **https://himxnshhhu.github.io/coupon-drops/** |
+| 🌐 **Live website** (frontend, GitHub Pages) | **https://himxnshhhu.github.io/CouponDrops/** |
 | ⚙️ **Backend API** (Render) | https://coupon-drops.onrender.com |
 | ❤️ Backend health check | https://coupon-drops.onrender.com/api/health |
 | 📖 API reference | https://coupon-drops.onrender.com/docs |
-| 💻 Source code | https://github.com/himxnshhhu/coupon-drops |
-| 🚀 Deploy workflow runs (GitHub Actions) | https://github.com/himxnshhhu/coupon-drops/actions |
+| 💻 Source code | https://github.com/himxnshhhu/CouponDrops |
+| 🚀 Deploy workflow runs (GitHub Actions) | https://github.com/himxnshhhu/CouponDrops/actions |
 | 🧩 Architecture and diagrams | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
-| 🕰️ Original v1 website (minor project) | https://github.com/himxnshhhu/CouponDrops |
+| 🕰️ Original v1 website (minor project) | https://github.com/himxnshhhu/CouponDrops-Prototype |
 
 > The backend runs on Render's free plan. It sleeps after about 15 minutes without visitors, so **the first request after a break takes about 30 seconds**. Open the health-check link a minute before a demo to wake it up.
 
@@ -41,7 +41,7 @@ The project is split into two parts that are deployed separately, just like most
 flowchart LR
   U["👤 User's browser"]
   subgraph GH["GitHub"]
-    REPO["Repository<br/>himxnshhhu/coupon-drops"]
+    REPO["Repository<br/>himxnshhhu/CouponDrops"]
     ACT["GitHub Actions<br/>pages.yml workflow"]
     PAGES["GitHub Pages<br/>frontend: HTML, CSS, JS"]
   end
@@ -291,7 +291,7 @@ Open **http://localhost:3000**. The first start creates the database with demo d
 **Frontend on GitHub Pages**
 1. Repository **Settings → Pages → Source: GitHub Actions**.
 2. **Settings → Secrets and variables → Actions → Variables**: add `API_URL` = the Render address (here `https://coupon-drops.onrender.com`).
-3. Push to `main` (or run the workflow from the Actions tab). The site appears at `https://<user>.github.io/coupon-drops/`.
+3. Push to `main` (or run the workflow from the Actions tab). The site appears at `https://<user>.github.io/<repository-name>/` (here `https://himxnshhhu.github.io/CouponDrops/`).
 
 | Environment variable | Purpose |
 |---|---|
