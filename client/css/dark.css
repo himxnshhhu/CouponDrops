@@ -1,0 +1,66 @@
+/* Coupon Drops — dark theme (html[data-theme="dark"]).
+   Light mode is the original design, untouched. In dark mode the tokens are
+   swapped, and the sections that used --dark as a *background* (heroes, wallet
+   card, CTA…) switch to --surface-deep, since --dark becomes the light text colour. */
+
+:root{--surface-deep:#111a14;--tooltip-bg:#111a14}
+
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --green:#21915a;--green-mid:#35b87a;--green-light:#14291d;
+  --gold:#f5a623;--gold-light:#2b2312;
+  --dark:#eef5f0;--dark-2:#090f0b;
+  --text:#d5e2da;--muted:#8fa69a;--border:#243a2e;
+  --bg:#0c130f;--white:#131e18;
+  --danger:#f26464;--danger-light:#2b1515;
+  --surface-deep:#070c09;--tooltip-bg:#000;
+  --nav-bg:rgba(12,19,15,.92);
+}
+html[data-theme="dark"] body{background:var(--bg)}
+html[data-theme="dark"] body > nav{background:var(--nav-bg)}
+
+html[data-theme="dark"] .admin-sidebar,
+html[data-theme="dark"] .cats-bg,
+html[data-theme="dark"] .cta-box,
+html[data-theme="dark"] .shop-hero,
+html[data-theme="dark"] .purchase-coupon-card,
+html[data-theme="dark"] .wallet-balance-card,
+html[data-theme="dark"] .about-hero,
+html[data-theme="dark"] .toast:not(.success):not(.error),
+html[data-theme="dark"] .chart-bar .bar-tip{background:var(--surface-deep)}
+html[data-theme="dark"] .swap-hero{background:linear-gradient(135deg,var(--surface-deep) 0%,#0a2a1a 100%)}
+html[data-theme="dark"] .swap-arrow-btn:hover,
+html[data-theme="dark"] .kyc-step.active .kyc-step-num{background:var(--green-mid)}
+html[data-theme="dark"] .btn-primary:hover{background:var(--green-mid)}
+html[data-theme="dark"] .cta-box,
+html[data-theme="dark"] .wallet-balance-card,
+html[data-theme="dark"] .purchase-coupon-card{border:1px solid var(--border)}
+
+/* Hard-coded light colours in the original rules */
+html[data-theme="dark"] .trust-icon{background:var(--white);border-color:var(--border)}
+html[data-theme="dark"] .trust-strip{border-color:var(--border)}
+html[data-theme="dark"] .hero-badge{border-color:var(--border)}
+html[data-theme="dark"] .c-back1{background:#10251a;border-color:var(--border)}
+html[data-theme="dark"] .c-back2{background:var(--gold-light);border-color:#4a3a14}
+html[data-theme="dark"] .badge-blue{background:#13213a;color:#8db4ff}
+html[data-theme="dark"] .badge-purple{background:#221a3a;color:#b9a2ff}
+html[data-theme="dark"] .badge-gold,
+html[data-theme="dark"] .cc-pts,
+html[data-theme="dark"] .pts-balance-val{color:#f5b94a}
+html[data-theme="dark"] .danger-zone{border-color:#4a2020}
+html[data-theme="dark"] .stat-card{background:var(--green)}
+html[data-theme="dark"] .float-savings{background:var(--white)}
+html[data-theme="dark"] .form-input,
+html[data-theme="dark"] .form-select,
+html[data-theme="dark"] .form-textarea,
+html[data-theme="dark"] .shop-search-row input{background:var(--white);color:var(--text)}
+html[data-theme="dark"] .chat-head{background:linear-gradient(135deg,#050a07,#0a2a1a)}
+html[data-theme="dark"] .notif-panel,
+html[data-theme="dark"] .more-dropdown,
+html[data-theme="dark"] .palette-box,
+html[data-theme="dark"] .modal-box{box-shadow:0 20px 60px rgba(0,0,0,.6)}
+html[data-theme="dark"] .modal-box{background:var(--white)}
+html[data-theme="dark"] .logo-text{color:var(--dark)}
+
+/* Smooth theme switch */
+html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:background-color .35s ease,border-color .35s ease,color .35s ease!important}

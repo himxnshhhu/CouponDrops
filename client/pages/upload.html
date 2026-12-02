@@ -1,0 +1,36 @@
+<!-- ===== UPLOAD ===== -->
+<div class="page" id="page-upload">
+  <div style="max-width:700px;margin:0 auto;padding:50px 5%">
+    <div class="section-label" style="text-align:left;margin-bottom:10px">Contribute</div>
+    <h1 style="font-family:var(--font-display);font-size:30px;font-weight:800;letter-spacing:-1px;color:var(--dark);margin-bottom:8px">Upload a Coupon</h1>
+    <p style="color:var(--muted);font-size:14px;font-weight:300;margin-bottom:30px">Share an unused coupon and earn points when someone uses it.</p>
+    <div class="card" id="upload-form">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Brand / Store <span class="req">*</span></label><input data-field="brand" class="form-input" type="text" placeholder="e.g. Swiggy, Amazon, Netflix"></div>
+        <div class="form-group"><label class="form-label">Category <span class="req">*</span></label>
+          <select data-field="category" class="form-select">
+            <option value="">Select category</option>
+            <option>Food Delivery</option><option>E-Commerce</option><option>Subscriptions</option>
+            <option>Travel & Hotels</option><option>Health & Pharma</option><option>Gaming</option>
+            <option>Fashion</option><option>Education</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">Coupon Code <span class="req">*</span></label><input data-field="code" class="form-input" type="text" placeholder="e.g. SAVE50NOW" style="font-family:var(--font-display);font-size:16px;letter-spacing:2px;text-transform:uppercase"></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Discount Value <span class="req">*</span></label><input data-field="disc" oninput="updateUploadEstimate()" class="form-input" type="text" placeholder="e.g. 40% OFF or ₹200 off"></div>
+        <div class="form-group"><label class="form-label">Expiry Date <span class="req">*</span></label><input data-field="expiry" class="form-input" type="date"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Minimum Order Value</label><input data-field="minOrder" class="form-input" type="text" placeholder="e.g. ₹499 minimum order"><div class="form-hint">Leave blank if no minimum required</div></div>
+      <div class="form-group"><label class="form-label">Terms & Conditions</label><textarea data-field="terms" class="form-textarea" placeholder="Any special conditions, restrictions, or usage notes..."></textarea></div>
+      <div class="form-group">
+        <label class="form-label">Points you'll earn</label>
+        <div style="background:var(--gold-light);border:1px solid #f0d9a8;border-radius:10px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:14px;color:var(--muted)">Estimated points per redemption<span class="upload-estimate-sub" id="upload-estimate-sub">Type the discount to see your estimate</span></span>
+          <span id="upload-estimate" style="font-family:var(--font-display);font-weight:700;font-size:20px;color:#b07a10">+80–150 pts</span>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-full" style="font-size:15px;padding:13px" onclick="handleUpload(this)">Submit Coupon →</button>
+    </div>
+  </div>
+</div>

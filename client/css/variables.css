@@ -1,0 +1,16 @@
+/* Coupon Drops — design tokens (colours, radii). Original palette, unchanged. */
+
+:root{
+  --green:#1a7a4a;--green-light:#e8f5ee;--green-mid:#2ea06a;
+  --gold:#f5a623;--gold-light:#fff8ee;
+  --dark:#111a14;--dark-2:#1e2d24;
+  --text:#222e27;--muted:#5a7065;--border:#d0e2d8;
+  --bg:#f7faf8;--white:#ffffff;
+  --radius:14px;--radius-sm:8px;--danger:#e53e3e;--danger-light:#fff5f5;
+  --blue:#3b82f6;--purple:#7c3aed;
+  /* Typography: Poppins for headings and body. Change here only. */
+  --font-display:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-body:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+}

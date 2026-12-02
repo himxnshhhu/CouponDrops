@@ -1,0 +1,51 @@
+<!-- ===== NAV ===== -->
+<nav>
+  <div class="logo" onclick="showPage('home')">
+    <div class="logo-icon">🎟</div>
+    <span class="logo-text">Coupon<span>Drops</span></span>
+  </div>
+  <ul class="nav-links" id="main-nav-links">
+    <li><a onclick="showPage('upload')" id="nav-upload">Upload</a></li>
+    <li><a onclick="showPage('wallet')" id="nav-wallet">Wallet</a></li>
+    <li><a onclick="showPage('dashboard')" id="nav-dashboard">Dashboard</a></li>
+    <li><a onclick="showPage('shop')" id="nav-shop">Shop</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="showPage('cart')" title="Cart" aria-label="Cart"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h8.3a2 2 0 0 0 2-1.5L21.5 7H6"/></svg><span class="cart-count badge-cart" id="cart-count" hidden>0</span></button>
+    <button class="cart-btn wallet-btn" onclick="showPage('wallet')" title="Wallet" aria-label="Wallet"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V5.5A1.5 1.5 0 0 0 17.5 4H5a2 2 0 0 0 0 4h14a1 1 0 0 1 1 1v3"/><path d="M3 6v12a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-3"/><path d="M21 12h-4a2 2 0 0 0 0 4h4z"/></svg><span class="cart-count badge-wallet" id="wallet-count" hidden>0</span></button>
+    <div class="notif-wrap" id="notif-wrap" data-auth="in" hidden>
+      <button class="cart-btn" onclick="toggleNotifications()" title="Notifications" aria-label="Notifications"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="cart-count notif-count" id="notif-count" hidden>0</span></button>
+      <div class="notif-panel" id="notif-panel">
+        <div class="notif-head"><strong>Notifications</strong><button class="notif-mark" onclick="markNotificationsRead()">Mark all read</button></div>
+        <div class="notif-list" id="notif-list"></div>
+      </div>
+    </div>
+    <div class="more-menu-wrap" id="more-menu-wrap">
+      <button class="more-btn" onclick="toggleMoreMenu()" title="More options" aria-label="More options"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6" class="fill"/><circle cx="12" cy="12" r="1.6" class="fill"/><circle cx="19" cy="12" r="1.6" class="fill"/></svg></button>
+      <div class="more-dropdown" id="more-dropdown">
+        <a class="dd-nav" onclick="showPage('shop')">🛒 Shop</a>
+        <a class="dd-nav" onclick="showPage('wallet')">👛 Wallet</a>
+        <a class="dd-nav" onclick="showPage('upload')">📤 Upload</a>
+        <a class="dd-nav" onclick="showPage('dashboard')">📊 Dashboard</a>
+        <a class="dd-auth" data-auth="out" onclick="showPage('login')">🔑 Log In</a>
+        <a class="dd-auth" data-auth="out" onclick="showPage('signup')">✨ Sign Up</a>
+        <div class="dd-divider dd-auth" data-auth="out"></div>
+        <a onclick="showPage('kyc')">🔐 KYC Verification</a>
+        <a onclick="showPage('report')">🚩 Report Issue</a>
+        <a onclick="showPage('about')">ℹ️ About Us</a>
+        <div class="dd-divider"></div>
+        <a onclick="showPage('privacy')">🛡️ Privacy Policy</a>
+        <a onclick="showPage('terms')">📋 Terms of Use</a>
+        <div class="dd-divider"></div>
+        <a onclick="toggleTheme()" id="theme-toggle-item">🌙 Dark mode</a>
+        <a onclick="openPalette()">⌨️ Quick search <kbd class="dd-kbd">Ctrl K</kbd></a>
+        <a onclick="showPage('admin')">⚙️ Admin Settings</a>
+        <a data-auth="admin" hidden onclick="showPage('console')">🛠️ Admin Console</a>
+        <a data-auth="in" hidden onclick="logout()">🚪 Log Out</a>
+      </div>
+    </div>
+    <button class="btn btn-outline btn-sm" data-auth="out" onclick="showPage('login')">Log In</button>
+    <button class="btn btn-primary btn-sm" data-auth="out" onclick="showPage('signup')">Sign Up</button>
+    <button class="nav-avatar" id="nav-avatar" data-auth="in" hidden onclick="showPage('dashboard')" aria-label="My dashboard">?</button>
+  </div>
+</nav>

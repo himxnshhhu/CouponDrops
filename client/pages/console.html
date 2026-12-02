@@ -1,0 +1,23 @@
+<!-- ===== ADMIN CONSOLE (admin role only) ===== -->
+<div class="page" id="page-console">
+  <div class="console-wrap">
+    <div class="section-label" style="text-align:left;margin-bottom:10px">Moderation</div>
+    <h1 class="console-title">Admin Console</h1>
+    <p style="color:var(--muted);font-size:14px;font-weight:300;margin-bottom:28px">Review uploads, reports, KYC and withdrawals. Every decision notifies the user instantly.</p>
+
+    <div class="dash-stats-row" id="console-stats"></div>
+
+    <div class="console-tabs" role="tablist">
+      <button class="filter-btn active" data-tab="uploads" onclick="switchConsoleTab(this)">📤 Uploads <span class="console-badge" id="cb-uploads"></span></button>
+      <button class="filter-btn" data-tab="reports" onclick="switchConsoleTab(this)">🚩 Reports <span class="console-badge" id="cb-reports"></span></button>
+      <button class="filter-btn" data-tab="kyc" onclick="switchConsoleTab(this)">🔐 KYC <span class="console-badge" id="cb-kyc"></span></button>
+      <button class="filter-btn" data-tab="withdrawals" onclick="switchConsoleTab(this)">🏦 Withdrawals <span class="console-badge" id="cb-withdrawals"></span></button>
+      <button class="filter-btn" data-tab="support" onclick="switchConsoleTab(this)">💬 Support <span class="console-badge" id="cb-support"></span></button>
+      <button class="filter-btn" data-tab="feedback" onclick="switchConsoleTab(this)">⭐ Feedback</button>
+      <button class="filter-btn" data-tab="news" onclick="switchConsoleTab(this)">📰 News</button>
+      <button class="filter-btn" data-tab="emails" onclick="switchConsoleTab(this)">✉️ Emails</button>
+      <button class="filter-btn" data-tab="users" onclick="switchConsoleTab(this)">👥 Users</button>
+    </div>
+    <div class="dash-panel" id="console-panel"></div>
+  </div>
+</div>

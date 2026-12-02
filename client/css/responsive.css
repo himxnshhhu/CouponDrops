@@ -1,0 +1,70 @@
+/* Coupon Drops — responsive overrides. Original breakpoints: 1024px, 900px, 600px. */
+
+@media(max-width:1024px){
+  .dash-layout,.admin-layout{grid-template-columns:1fr}
+  .dash-sidebar,.admin-sidebar{display:none}
+}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding:50px 5%}
+  .hero-visual{display:none}
+  .steps-grid,.cats-grid{grid-template-columns:1fr 1fr}
+  .purchase-grid,.form-row,.about-values,.team-grid{grid-template-columns:1fr}
+  .cart-layout{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .dash-stats-row,.dash-grid-2{grid-template-columns:1fr 1fr}
+  .swap-layout{grid-template-columns:1fr}
+  .swap-arrow{display:none}
+  .wallet-grid{grid-template-columns:1fr 1fr}
+  .tfa-methods{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .cats-grid,.steps-grid,.report-types,.payment-opts{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .auth-card{padding:28px 20px}
+  .dash-stats-row{grid-template-columns:1fr 1fr}
+  .wallet-grid{grid-template-columns:1fr}
+}
+
+/* ===== RECONSTRUCTION FIXES =====
+   Dashboard and settings sidebars become horizontal tab bars below 1024px
+   (the original hid them, leaving no way to switch tabs). Styles: polish.css. */
+@media(max-width:1024px){
+  .dash-layout,.admin-layout{grid-template-columns:minmax(0,1fr)}
+  .dash-main{padding:28px 5%}
+  .admin-main{padding:28px 5%}
+}
+/* The original top bar was wider than the screen below ~960px (Sign Up was
+   clipped on tablets). Overflowing items move into the ⋯ menu instead:
+   ≤1024px Log In / Sign Up, ≤900px the main links. */
+.more-dropdown .dd-auth,.more-dropdown .dd-nav{display:none}
+@media(max-width:1024px){
+  .nav-right .btn-sm{display:none}
+  .more-dropdown .dd-auth{display:flex}
+  .more-dropdown .dd-divider.dd-auth{display:block}
+}
+@media(max-width:900px){
+  .nav-links{display:none}
+  .more-dropdown .dd-nav{display:flex}
+}
+@media(max-width:600px){
+  body > nav{padding:0 4%;gap:8px}
+  .nav-right{gap:4px}
+  .nav-right .cart-btn,.more-btn{padding:8px 8px}
+  .nav-right .wallet-btn{display:none}
+  body > nav .logo-text{font-size:clamp(12px,3.7vw,18px)}
+  body > nav .logo{gap:8px}
+  .dash-grid-2{grid-template-columns:minmax(0,1fr)}
+  .settings-row{flex-wrap:wrap}
+}
+@media(max-width:420px){
+  /* Small phones (≤420px): stop single-column grids from growing past the
+     screen because of long unbreakable content. */
+  .hero,.purchase-grid,.cart-layout{grid-template-columns:minmax(0,1fr)}
+  .stats-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .stat-card{padding:20px 12px}
+  .hero-stats{gap:18px;flex-wrap:wrap}
+  .pcc-code{font-size:20px;letter-spacing:3px;overflow-wrap:anywhere}
+  .kyc-step-label{display:none}
+  .kyc-step.active .kyc-step-label{display:inline}
+  .dash-stats-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}

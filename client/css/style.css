@@ -1,0 +1,17 @@
+/*
+ * Coupon Drops — stylesheet entry point.
+ * Import order mirrors the cascade of the original single-file build.
+ * responsive.css follows the page styles so its media queries win;
+ * features.css and dark.css (v2 additions) come after it.
+ */
+@import url('variables.css');
+@import url('base.css');
+@import url('layout.css');
+@import url('components.css');
+@import url('pages.css');
+@import url('dashboard.css');
+@import url('admin.css');
+@import url('responsive.css');
+@import url('features.css');   /* v2: chat, palette, notifications, console… */
+@import url('polish.css');     /* v2.1: typography, sidebars, motion */
+@import url('dark.css');       /* v2: dark theme (must stay last) */

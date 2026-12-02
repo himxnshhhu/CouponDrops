@@ -1,0 +1,58 @@
+/* Coupon Drops — user dashboard: sidebar, stat cards, charts, transactions, trending, news. */
+
+/* ===== DASHBOARD ===== */
+.dash-layout{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 68px)}
+.dash-sidebar{background:var(--white);border-right:1px solid var(--border);padding:28px 0}
+.dash-nav {display:flex;flex-direction:column;width:100%;}  
+.dash-nav a{display:flex;flex-direction:column;width:100%;align-items:center;gap:12px;padding:13px 24px;font-size:15px;font-weight:500;color:var(--muted);cursor:pointer;transition:all 0.15s;text-decoration:none;}
+.dash-nav a:hover,.dash-nav a.active{background:var(--green-light);color:var(--green)}
+.dash-nav a .dn-icon{font-size:20px;width:24px;text-align:center}
+.dash-sidebar-title{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);padding:10px 24px 6px}
+.dash-main{padding:36px 40px;overflow:hidden}
+.dash-greeting{margin-bottom:28px}
+.dash-greeting h2{font-family:var(--font-display);font-size:26px;font-weight:800;letter-spacing:-0.5px;color:var(--dark);margin-bottom:4px}
+.dash-greeting p{font-size:14px;color:var(--muted);font-weight:300}
+.dash-stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.ds-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:20px}
+.ds-card .ds-icon{font-size:22px;margin-bottom:10px}
+.ds-card .ds-val{font-family:var(--font-display);font-size:26px;font-weight:800;color:var(--dark);margin-bottom:2px}
+.ds-card .ds-label{font-size:12px;color:var(--muted);font-weight:300}
+.ds-card .ds-change{font-size:11px;font-weight:600;margin-top:6px}
+.ds-change.up{color:var(--green-mid)}
+.ds-change.down{color:var(--danger)}
+.dash-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px}
+.dash-panel{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:24px}
+.dash-panel h3{font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--dark);margin-bottom:18px}
+.chart-wrap{width:100%;height:180px;position:relative}
+.chart-bars{display:flex;align-items:flex-end;gap:8px;height:100%}
+.chart-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.chart-bar{width:100%;background:var(--green-light);border-radius:6px 6px 0 0;transition:all 0.3s;cursor:pointer;position:relative}
+.chart-bar:hover{background:var(--green)}
+.chart-bar .bar-tip{position:absolute;top:-28px;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;font-size:10px;padding:3px 7px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity 0.2s;pointer-events:none}
+.chart-bar:hover .bar-tip{opacity:1}
+.chart-label{font-size:10px;color:var(--muted);font-weight:500}
+.recent-tx-list{display:flex;flex-direction:column;gap:12px}
+.tx-item{display:flex;align-items:center;gap:12px}
+.tx-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.tx-icon.earn{background:var(--green-light)}
+.tx-icon.spend{background:var(--danger-light)}
+.tx-info{flex:1}
+.tx-name{font-size:14px;font-weight:500;color:var(--dark)}
+.tx-date{font-size:11px;color:var(--muted);margin-top:1px}
+.tx-amount{font-family:var(--font-display);font-weight:700;font-size:15px}
+.tx-amount.earn{color:var(--green-mid)}
+.tx-amount.spend{color:var(--danger)}
+.trending-list{display:flex;flex-direction:column;gap:12px}
+.trend-item{display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg);border-radius:12px}
+.trend-rank{font-family:var(--font-display);font-weight:800;font-size:18px;color:var(--border);min-width:28px}
+.trend-info{flex:1}
+.trend-name{font-size:14px;font-weight:600;color:var(--dark)}
+.trend-sub{font-size:12px;color:var(--muted)}
+.trend-badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:100px}
+.news-list{display:flex;flex-direction:column;gap:12px}
+.news-item{border-bottom:1px solid var(--bg);padding-bottom:12px}
+.news-item:last-child{border-bottom:none;padding-bottom:0}
+.news-tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:100px;margin-bottom:5px;letter-spacing:0.3px}
+.news-title{font-size:14px;font-weight:600;color:var(--dark);margin-bottom:3px;line-height:1.4;cursor:pointer}
+.news-title:hover{color:var(--green)}
+.news-meta{font-size:11px;color:var(--muted)}

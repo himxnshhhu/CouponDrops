@@ -1,0 +1,19 @@
+/* Coupon Drops — reset, document defaults, page container and shared keyframes. */
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+.page{display:none;animation:fadeIn 0.25s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.75)}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== BOOT NOTICE (added in reconstruction) =====
+   Fades in only if the app has not booted after 1.5s; app.js removes it on success. */
+.boot-notice{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bg);opacity:0;pointer-events:none;animation:bootNotice 0.3s ease 1.5s forwards}
+.boot-notice-box{max-width:440px;text-align:center;font-size:14px;color:var(--muted);line-height:1.7}
+.boot-notice-box strong{display:block;font-family:var(--font-display);font-size:20px;color:var(--dark);margin-bottom:8px}
+.boot-notice-box code{background:var(--green-light);color:var(--green);padding:1px 6px;border-radius:6px}
+@keyframes bootNotice{to{opacity:1;pointer-events:auto}}

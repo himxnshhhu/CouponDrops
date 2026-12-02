@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coupon Drops API Reference</title>
+<link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#1a7a4a;--green-light:#e8f5ee;--gold:#f5a623;--dark:#111a14;--text:#222e27;--muted:#5a7065;--border:#d0e2d8;--bg:#f7faf8;--white:#fff;--danger:#e53e3e;--blue:#3b82f6;--purple:#7c3aed}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  header{background:var(--dark);color:#fff;padding:48px 5% 36px}
+  header h1{font-family:'Poppins',sans-serif;font-weight:800;font-size:clamp(26px,4vw,40px);letter-spacing:-1px}
+  header p{color:rgba(255,255,255,.55);max-width:720px;margin-top:8px}
+  header a{color:#6ee7a8}
+  main{max-width:1000px;margin:0 auto;padding:32px 5% 60px}
+  h2{font-family:'Poppins',sans-serif;font-size:20px;margin:32px 0 12px;color:var(--dark)}
+  .note{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:16px 18px;font-size:14px}
+  .ep{background:var(--white);border:1px solid var(--border);border-radius:12px;margin-bottom:8px;overflow:hidden}
+  .ep summary{display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;list-style:none;font-size:14px}
+  .ep summary::-webkit-details-marker{display:none}
+  .m{font-weight:700;font-size:11px;padding:3px 8px;border-radius:6px;min-width:58px;text-align:center;color:#fff}
+  .GET{background:var(--blue)}.POST{background:var(--green)}.PATCH{background:var(--purple)}.DELETE{background:var(--danger)}
+  code{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+  .path{font-weight:600}
+  .lock{margin-left:auto;font-size:12px;color:var(--muted)}
+  .body{padding:0 16px 14px 86px;font-size:13.5px;color:var(--muted)}
+  .body pre{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-top:8px;overflow-x:auto;color:var(--text)}
+  @media(max-width:600px){.body{padding-left:16px}.lock{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Coupon Drops API</h1>
+  <p>JSON REST API served by the Node.js backend. Base URL <code>/api</code>. Authentication uses an httpOnly session cookie set by <code>/api/auth/login</code> or <code>/api/auth/signup</code>. Errors return <code>{ "error": "message" }</code> with a 4xx/5xx status. <a href="/">← Back to the app</a></p>
+</header>
+<main>
+  <div class="note">Every endpoint except <code>/auth/*</code>, <code>/config</code> and <code>/health</code> needs a logged-in user. 🔒 = needs a logged-in user · 🛠️ = admin role only. Realtime events are sent over Socket.IO: <code>swap</code> (everyone), <code>notification</code> and <code>balance</code> (the logged-in user).</div>
+
+  <h2>Auth</h2>
+  <details class="ep"><summary><span class="m POST">POST</span><code class="path">/auth/signup</code><span class="lock"></span></summary><div class="body">Create an account (+1000 welcome pts, +100 with a referral code).<pre>{ "firstName", "lastName", "email", "password", "referral?", "acceptTerms": true, "marketing?" }</pre></div></details>
+  <details class="ep"><summary><span class="m POST">POST</span><code class="path">/auth/login</code></summary><div class="body"><pre>{ "email", "password", "remember?": true }  →  { "user": {...} }  or  { "twoFactorRequired": true, "twoFactorToken" }</pre> "Remember me" keeps the session for 30 days.</div></details>
+  <details class="ep"><summary><span class="m POST">POST</span><code class="path">/auth/login/2fa</code></summary><div class="body">Second step when 2FA is on. <pre>{ "token": "&lt;twoFactorToken from /auth/login&gt;", "code": "123456" }</pre></div></details>
+  <details class="ep"><summary><span class="m POST">POST</span><code class="path">/auth/forgot</code></summary><div class="body">Sends a 30-minute, single-use reset link (dev mailer). Same response whether or not the email exists.</div></details>
+  <details class="ep"><summary><span class="m POST">POST</span><code class="path">/auth/reset</code></summary><div class="body"><pre>{ "token", "password" }</pre> Sets the new password, signs out other sessions and signs you in.</div></details>
+
+  <details class="ep"><summary><span class="m POST">POST</span><code class="path">/auth/logout</code></summary><div class="body">Clears the session cookie.</div></details>
+  <details class="ep"><summary><span class="m GET">GET</span><code class="path">/auth/me</code></summary><div class="body">Current user profile (points, trust score, preferences) or <code>null</code>.</div></details>
+
+  <h2>Coupons</h2>
+  <details class="ep"><summary><span class="m GET">GET</span><code class="path">/coupons/estimate?disc=</code><span class="lock">🔒</span></summary><div class="body">Points estimate for an upload. <pre>{ "pts": 190, "cost": 133, "estSaving": 250 }</pre></div></details>
+  <details class="ep"><summary><span class="m GET">GET</span><code class="path">/stats</code><span class="lock">🔒</span></summary><div class="body">Live platform numbers (coupons, members, total saved, accuracy, per-category counts) plus your own savings.</div></details>
+  <details class="ep"><summary><span class="m GET">GET</span><code class="path">/coupons?q=&amp;cat=</code></summary><div class="body">Active coupons. Never includes codes. <code>cat</code> = All | Food | E-Commerce | Subscription | Travel | Health | Gaming | Fashion | Education | Other.</div></details>
+  <details class="ep"><summary><span class="m GET">GET</span><code class="path">/coupons/trending</code></summary><div class="body">Top 10 by redemptions in the last 7 days.</div></details>
+  <details class="ep"><summary><span class="m GET">GET</span><code class="path">/coupons/recommendations</code><span class="lock">🔒</span></summary><div class="body">Personalised picks based on the user's categories and popularity.</div></details>
+  <details class="ep"><summary><span class="m GET">GET</span><code class="path">/coupons/:id</code></summary><div class="body"><pre>{ "coupon": {...}, "owned": false }</pre></div></details>
+  <details class="ep"><summary><span class="m POST">POST</span><code class="path">/coupons</code><span class="lock">🔒</span></summary><div class="body">Upload a coupon (goes to moderation; duplicates rejected).<pre>{ "brand", "category", "code", "disc", "expiry": "YYYY-MM-DD", "minOrder?", "terms?" }</pre></div></details>
+  <details class="ep"><summary><span class="m POST">POST</span><code class="path">/coupons/:id/vote</code><span class="lock">🔒</span></summary><div class="body">Owners only. <pre>{ "worked": true }</pre></div></details>
+
+  <h2>Cart, purchases &amp; wallet</h2>
+  <details class="ep"><summary><span class="m GET">GET</span><code class="path">/cart</code><span class="lock">🔒</span></summary><div class="body"><pre>{ "items": [...], "total": 140 }</pre></div></details>
+  <details class="ep"><summary><span class="m POST">POST</span><code class="path">/cart</code><span class="lock">🔒</span></summary><div class="body"><pre>{ "couponId": 4 }</pre> 409 if already in cart or wallet.</div></details>
+  <details class="ep"><summary><span class="m DELETE">DELETE</span><code class="path">/cart/:couponId</code><span class="lock">🔒</span></summary><div class="body">Remove from cart.</div></details>
+  <details class="ep"><summary><span class="m POST">POST</span><code class="path">/cart/checkout</code><span class="lock">🔒</span></summary><div class="body">All-or-nothing. 402 when points are insufficient (nothing is bought).</div></details>
+  <details class="ep"><summary><span class="m POST">POST</span><code class="path">/purchases</code><span class="lock">🔒</span></summary><div class="body"><pre>{ "couponId": 1, "method": "points" | "upi", "upiId?": "me@okaxis" }
+→ { "itemId", "code", "cashback", "balance" }</pre>UPI is simulated: format-checked, never charged.</div></details>
+  <details class="ep"><summary><span class="m GET">GET</span><code class="path">/wallet</code><span class="lock">🔒</span></summary><div class="body">Summary (points, ₹ value, savings, uploads) and owned coupons <strong>with decrypted codes</strong>.</div></details>
+  <details class="ep"><summary><span class="m POST">POST</span><code class="path">/wallet/items/:itemId/use</code><span class="lock">🔒</span></summary><div class="body">Mark a coupon as used (counts toward savings).</div></details>
+  <details class="ep"><summary><span class="m POST">POST</span><code class="path">/wallet/withdraw</code><span class="lock">🔒</span></summary><div class="body"><pre>{ "points": 600 }</pre> Requires approved KYC; minimum 500 pts; 10 pts = ₹1. Simulated payout.</div></details>
+  <details class="ep"><summary><span class="m GET">GET</span><code class="path">/wallet/withdrawals</code><span class="lock">🔒</span></summary><div class="body">The user's withdrawal requests.</div></details>
+
+  <h2>Swaps</h2>
+  <details class="ep"><summary><span class="m GET">GET</span><code class="path">/swaps/feed</code><span class="lock">🔒</span></summary><div class="body">Latest 8 swaps (privacy-aware usernames).</div></details>
+  <details class="ep"><summary><span class="m GET">GET</span><code class="path">/swaps/quote?offerItemId=&amp;wantCouponId=</code><span class="lock">🔒</span></summary><div class="body"><pre>{ "delta": 140, "offered": 60, "wanted": 200 }</pre> Positive = user pays; negative = user gets back.</div></details>
+  <details class="ep"><summary><span class="m GET">GET</span><code class="path">/swaps/suggestions/:itemId</code><span class="lock">🔒</span></summary><div class="body">Best swap options for a wallet coupon.</div></details>
+  <details class="ep"><summary><span class="m POST">POST</span><code class="path">/swaps</code><span class="lock">🔒</span></summary><div class="body"><pre>{ "offerItemId": 12, "wantCouponId": 7 }</pre> Broadcasts a <code>swap</code> event.</div></details>
+
+  <h2>Dashboard, reports, KYC, notifications</h2>
+  <details class="ep"><summary><span class="m GET">GET</span><code class="path">/dashboard</code><span class="lock">🔒</span></summary><div class="body">Stats, monthly savings, points by month, weekly activity, category breakdown, recent transactions, history, trending, expiring, news.</div></details>
+  <details class="ep"><summary><span class="m POST">POST</span><code class="path">/reports</code><span class="lock">🔒</span></summary><div class="body"><pre>{ "type", "target", "brand?", "description", "email?" }  →  { "ref": "RPT-4821" }</pre></div></details>
+  <details class="ep"><summary><span class="m GET">GET</span><code class="path">/kyc</code><span class="lock">🔒</span></summary><div class="body">KYC status and masked submission.</div></details>
+  <details class="ep"><summary><span class="m POST">POST</span><code class="path">/kyc</code><span class="lock">🔒</span></summary><div class="body">Personal, document and bank details. Only the last 4 characters of document/account numbers are stored. Must be 18+.</div></details>
+  <details class="ep"><summary><span class="m GET">GET</span><code class="path">/notifications</code><span class="lock">🔒</span></summary><div class="body"><pre>{ "items": [...], "unread": 2 }</pre></div></details>
+  <details class="ep"><summary><span class="m POST">POST</span><code class="path">/notifications/read</code><span class="lock">🔒</span></summary><div class="body">Mark all as read.</div></details>
+
+  <h2>Account settings</h2>
+  <details class="ep"><summary><span class="m PATCH">PATCH</span><code class="path">/account/profile</code><span class="lock">🔒</span></summary><div class="body"><pre>{ "firstName", "lastName", "email", "phone?", "bio?" }</pre></div></details>
+  <details class="ep"><summary><span class="m POST">POST</span><code class="path">/account/username</code><span class="lock">🔒</span></summary><div class="body">Password required; once every 30 days.</div></details>
+  <details class="ep"><summary><span class="m POST">POST</span><code class="path">/account/password</code><span class="lock">🔒</span></summary><div class="body"><pre>{ "current", "next", "confirm" }</pre> 8+ chars, uppercase, number, special character.</div></details>
+  <details class="ep"><summary><span class="m PATCH">PATCH</span><code class="path">/account/preferences</code><span class="lock">🔒</span></summary><div class="body">Any of <code>tfaEnabled, tfaMethod, notifyEnabled, privacyPublic, marketing, linkedGoogle, theme, language, currency, timezone, dateFormat</code>.</div></details>
+  <details class="ep"><summary><span class="m POST">POST</span><code class="path">/account/avatar</code> · <code>GET</code> · <code>DELETE</code><span class="lock">🔒</span></summary><div class="body"><pre>{ "image": "data:image/jpeg;base64,..." }</pre> PNG/JPG/WebP, ≤ 300 KB.</div></details>
+  <details class="ep"><summary><span class="m POST">POST</span><code class="path">/account/2fa/setup</code> · <code>/enable</code> · <code>/disable</code><span class="lock">🔒</span></summary><div class="body">Setup returns a QR code and key; enable takes <code>{ code }</code>; disable takes <code>{ password, code }</code>.</div></details>
+  <details class="ep"><summary><span class="m GET">GET</span><code class="path">/account/payment-methods</code><span class="lock">🔒</span></summary><div class="body">Masked saved methods. <code>POST</code> <code>{ kind: "upi"|"card", value }</code> to add, <code>DELETE /:id</code> to remove.</div></details>
+  <details class="ep"><summary><span class="m POST">POST</span><code class="path">/account/support</code> · <code>/account/feedback</code><span class="lock">🔒</span></summary><div class="body">Support ticket <code>{ subject, message }</code> → <code>TKT-00001</code>; feedback <code>{ type, message }</code>.</div></details>
+  <details class="ep"><summary><span class="m DELETE">DELETE</span><code class="path">/account</code><span class="lock">🔒</span></summary><div class="body"><pre>{ "password" }</pre> Soft-deletes and anonymises the account.</div></details>
+
+  <h2>DropBot</h2>
+  <details class="ep"><summary><span class="m GET">GET</span><code class="path">/chat</code><span class="lock">🔒</span></summary><div class="body"><pre>{ "mode": "ai" | "offline", "messages": [...] }</pre></div></details>
+  <details class="ep"><summary><span class="m POST">POST</span><code class="path">/chat</code><span class="lock">🔒</span></summary><div class="body"><pre>{ "message": "food deals under 100 pts" }
+→ { "reply", "actions": [{ "type": "navigate", "page": "cart" }], "mode", "toolsUsed": ["search_coupons"] }</pre>20 messages/minute per user.</div></details>
+  <details class="ep"><summary><span class="m DELETE">DELETE</span><code class="path">/chat</code><span class="lock">🔒</span></summary><div class="body">Clear the conversation.</div></details>
+
+  <h2>Admin 🛠️</h2>
+  <details class="ep"><summary><span class="m GET">GET</span><code class="path">/admin/overview</code><span class="lock">🛠️</span></summary><div class="body">Platform totals and queue sizes.</div></details>
+  <details class="ep"><summary><span class="m GET">GET</span><code class="path">/admin/uploads</code> · <code>POST /admin/uploads/:id/approve|reject</code><span class="lock">🛠️</span></summary><div class="body">Moderation queue with uploader trust score and fraud flags.</div></details>
+  <details class="ep"><summary><span class="m GET">GET</span><code class="path">/admin/reports</code> · <code>POST /admin/reports/:id/resolve</code><span class="lock">🛠️</span></summary><div class="body"><pre>{ "action": "uphold" | "dismiss" }</pre> Upholding removes the linked coupon.</div></details>
+  <details class="ep"><summary><span class="m GET">GET</span><code class="path">/admin/kyc</code> · <code>POST /admin/kyc/:id/approve|reject</code><span class="lock">🛠️</span></summary><div class="body">KYC review.</div></details>
+  <details class="ep"><summary><span class="m GET">GET</span><code class="path">/admin/withdrawals</code> · <code>POST /admin/withdrawals/:id/pay|reject</code><span class="lock">🛠️</span></summary><div class="body">Rejecting refunds the points.</div></details>
+  <details class="ep"><summary><span class="m GET">GET</span><code class="path">/admin/kyc/documents/:id</code><span class="lock">🛠️</span></summary><div class="body">Decrypts and returns one KYC file (never cached).</div></details>
+  <details class="ep"><summary><span class="m GET">GET</span><code class="path">/admin/support</code> · <code>POST /admin/support/:id/close</code><span class="lock">🛠️</span></summary><div class="body">Support tickets; closing notifies the user.</div></details>
+  <details class="ep"><summary><span class="m GET">GET</span><code class="path">/admin/feedback</code> · <code>/admin/news</code> · <code>/admin/emails</code><span class="lock">🛠️</span></summary><div class="body">Feedback list; news <code>POST { kind, tag, tagColor, title }</code> / <code>DELETE /:id</code>; development mailer outbox.</div></details>
+  <details class="ep"><summary><span class="m GET">GET</span><code class="path">/admin/users</code><span class="lock">🛠️</span></summary><div class="body">Users with points, trust score and risk flags.</div></details>
+</main>
+</body>
+</html>

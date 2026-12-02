@@ -1,0 +1,41 @@
+<!-- ===== SIGN UP ===== -->
+<div class="page" id="page-signup">
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-logo"><div class="logo-icon" style="width:48px;height:48px;font-size:22px;margin:0 auto">🎟</div></div>
+      <div class="auth-title">Create your account</div>
+      <div class="auth-sub">Join 38,000+ members saving smarter with Coupon Drops.</div>
+      <div class="auth-social-btn" onclick="socialSignIn('Google')">
+        <span style="font-size:18px">G</span> Sign up with Google
+      </div>
+      <div class="auth-divider"><span>or create with email</span></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">First Name <span class="req">*</span></label><input data-field="firstName" class="form-input" type="text" placeholder="abc"></div>
+        <div class="form-group"><label class="form-label">Last Name <span class="req">*</span></label><input data-field="lastName" class="form-input" type="text" placeholder="xyz"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Email Address <span class="req">*</span></label><input data-field="email" class="form-input" type="email" placeholder="you@example.com"></div>
+      <div class="form-group">
+        <label class="form-label">Password <span class="req">*</span></label>
+        <div class="password-wrap">
+          <input data-field="password" class="form-input" type="password" id="signup-pw" minlength="8" placeholder="Min. 8 characters">
+          <button class="password-toggle" onclick="togglePw('signup-pw',this)">👁</button>
+        </div>
+        <div class="form-hint">Use at least 8 characters with a mix of letters, numbers, and symbols.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Referral Code (optional)</label>
+        <input data-field="referral" class="form-input" type="text" placeholder="Enter referral code for bonus points">
+      </div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="agree-terms">
+        <label for="agree-terms">I agree to the <a onclick="showPage('terms')">Terms of Use</a> and <a onclick="showPage('privacy')">Privacy Policy</a></label>
+      </div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="agree-marketing">
+        <label for="agree-marketing">Send me deals, updates and coupon alerts via email (you can unsubscribe anytime)</label>
+      </div>
+      <button class="btn btn-primary btn-full" style="font-size:15px;padding:13px" onclick="doSignup(this)">Create Account →</button>
+      <div class="auth-footer">Already have an account? <a onclick="showPage('login')">Sign in</a></div>
+    </div>
+  </div>
+</div>

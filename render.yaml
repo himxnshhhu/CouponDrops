@@ -1,0 +1,25 @@
+# Render Blueprint: New > Blueprint, pick this repository, and Render creates the web service.
+services:
+  - type: web
+    name: coupon-drops
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CODE_ENCRYPTION_KEY
+        generateValue: true
+      - key: ANTHROPIC_API_KEY
+        sync: false   # optional: add it in the Render dashboard to turn on the Claude-powered DropBot

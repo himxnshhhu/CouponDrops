@@ -1,0 +1,121 @@
+<!-- ===== DASHBOARD ===== -->
+<div class="page" id="page-dashboard">
+  <div class="dash-layout">
+    <aside class="dash-sidebar">
+      <div class="dash-sidebar-title">Overview</div>
+      <nav class="dash-nav">
+        <a class="active" onclick="switchDashTab(this,'overview')"><span class="dn-icon">📊</span> Overview</a>
+        <a onclick="switchDashTab(this,'history')"><span class="dn-icon">📋</span> Purchase History</a>
+        <a onclick="switchDashTab(this,'analytics')"><span class="dn-icon">📈</span> Analytics</a>
+        <a onclick="switchDashTab(this,'trending')"><span class="dn-icon">🔥</span> Trending Coupons</a>
+        <a onclick="switchDashTab(this,'news')"><span class="dn-icon">📰</span> Coupon News</a>
+      </nav>
+      
+    </aside>
+    <main class="dash-main">
+      <!-- Overview Tab -->
+      <div id="dash-tab-overview" class="dash-tab active">
+        <div class="dash-greeting">
+          <h2 id="dash-greeting">Good morning 👋</h2>
+          <p id="dash-period">Here's your savings summary for March 2026.</p>
+        </div>
+        <div class="dash-stats-row">
+          <div class="ds-card"><div class="ds-icon">💰</div><div class="ds-val" id="ds-saved">₹1,840</div><div class="ds-label">Total Saved</div><div class="ds-change up" id="ds-saved-change">↑ 18% vs last month</div></div>
+          <div class="ds-card"><div class="ds-icon">🎟</div><div class="ds-val" id="dash-coupon-count">0</div><div class="ds-label">Coupons Used</div><div class="ds-change up" id="ds-used-change">↑ 3 more</div></div>
+          <div class="ds-card"><div class="ds-icon">⭐</div><div class="ds-val" id="ds-points">2,460</div><div class="ds-label">Points Balance</div><div class="ds-change up" id="ds-points-change">↑ 340 earned</div></div>
+          <div class="ds-card"><div class="ds-icon">🔄</div><div class="ds-val" id="ds-swaps">4</div><div class="ds-label">Swaps Done</div><div class="ds-change up" id="ds-swaps-change">↑ 2 new</div></div>
+        </div>
+        <div class="dash-grid-2">
+          <div class="dash-panel">
+            <h3>Monthly Savings (₹)</h3>
+            <div class="chart-wrap">
+              <canvas id="savings-chart" aria-label="Monthly savings chart" role="img"></canvas>
+            </div>
+          </div>
+          <div class="dash-panel">
+            <h3>Recent Transactions</h3>
+            <div class="recent-tx-list" id="recent-tx"></div>
+          </div>
+        </div>
+        <div class="dash-grid-2">
+          <div class="dash-panel">
+            <h3>Category Breakdown</h3>
+            <div id="cat-breakdown" style="display:flex;flex-direction:column;gap:10px"></div>
+          </div>
+          <div class="dash-panel">
+            <h3>🔥 Top Trending Right Now</h3>
+            <div class="trending-list" id="dash-trending-mini"></div>
+          </div>
+        </div>
+      </div>
+      <!-- History Tab -->
+      <div id="dash-tab-history" class="dash-tab" style="display:none">
+        <div class="dash-greeting">
+          <h2>Purchase History</h2>
+          <p>All your coupon transactions.</p>
+        </div>
+        <div class="dash-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+            <h3 style="margin-bottom:0">All Transactions</h3>
+            <select class="form-select" id="history-filter" onchange="renderFullHistory()" style="width:auto;padding:8px 12px;font-size:13px" aria-label="Filter history">
+              <option>All time</option><option>This month</option><option>Last month</option><option>Last 3 months</option>
+            </select>
+          </div>
+          <div id="full-history"></div>
+        </div>
+      </div>
+      <!-- Analytics Tab -->
+      <div id="dash-tab-analytics" class="dash-tab" style="display:none">
+        <div class="dash-greeting">
+          <h2>Analytics</h2>
+          <p>Deep dive into your savings patterns.</p>
+        </div>
+        <div class="dash-grid-2">
+          <div class="dash-panel">
+            <h3>Points Earned by Month</h3>
+            <div class="chart-wrap"><canvas id="pts-chart" aria-label="Points earned chart" role="img"></canvas></div>
+          </div>
+          <div class="dash-panel">
+            <h3>Coupons Used by Category</h3>
+            <div class="pie-wrap"><canvas id="cat-pie-chart" aria-label="Coupons by category chart" role="img"></canvas></div><div id="cat-pie" style="display:flex;flex-direction:column;gap:8px;margin-top:8px"></div>
+          </div>
+        </div>
+        <div class="dash-panel" style="margin-top:20px">
+          <h3>Weekly Activity (Coupons Bought &amp; Used, last 7 days)</h3>
+          <div class="chart-wrap"><canvas id="weekly-chart" aria-label="Weekly activity chart" role="img"></canvas></div>
+        </div>
+      </div>
+      <!-- Trending Tab -->
+      <div id="dash-tab-trending" class="dash-tab" style="display:none">
+        <div class="dash-greeting">
+          <h2>🔥 Trending Coupons</h2>
+          <p>Most redeemed deals in the last 24 hours.</p>
+        </div>
+        <div class="dash-panel">
+          <div class="trending-list" id="full-trending"></div>
+        </div>
+      </div>
+      <!-- News Tab -->
+      <div id="dash-tab-news" class="dash-tab" style="display:none">
+        <div class="dash-greeting">
+          <h2>📰 Coupon News & Alerts</h2>
+          <p>Latest deals, expiring coupons, and platform updates.</p>
+        </div>
+        <div class="dash-grid-2">
+          <div class="dash-panel">
+            <h3>Breaking Deals</h3>
+            <div class="news-list" id="news-deals"></div>
+          </div>
+          <div class="dash-panel">
+            <h3>⚠️ Expiring Soon</h3>
+            <div class="news-list" id="news-expiring"></div>
+          </div>
+        </div>
+        <div class="dash-panel" style="margin-top:20px">
+          <h3>Platform Updates</h3>
+          <div class="news-list" id="news-updates"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

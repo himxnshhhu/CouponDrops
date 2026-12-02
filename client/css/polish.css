@@ -1,0 +1,300 @@
+/* Coupon Drops v2.1 — typography, layout fixes and motion.
+   Motion is driven by js/modules/motion.js (adds .reveal / .in, sets CSS vars)
+   and switched off entirely for prefers-reduced-motion. */
+
+/* ===== TYPOGRAPHY ===== */
+body{font-family:var(--font-body);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+.hero h1{letter-spacing:-1.5px;line-height:1.08}
+.section-title,.shop-hero h1,.about-hero h1,.cta-box h2{letter-spacing:-1px}
+.logo-text{letter-spacing:-0.6px}
+.cc-code,.pcc-code,.wc-code-text{font-variant-numeric:tabular-nums;letter-spacing:2.5px}
+.ds-val,.wbc-pts,.ws-val,.stat-card strong,.hero-stat strong,.fl-val,.cart-item-price,.tx-amount{font-variant-numeric:tabular-nums}
+.btn{font-weight:600;letter-spacing:-0.1px}
+
+/* ===== LAYOUT: DASHBOARD SIDEBAR ===== */
+.dash-sidebar{padding:24px 0}
+.dash-sidebar-title{padding:6px 24px 10px}
+.dash-nav{display:flex;flex-direction:column;gap:2px;padding:0 12px}
+.dash-nav a{position:relative;flex-direction:row;justify-content:flex-start;align-items:center;gap:12px;width:auto;padding:11px 14px;border-radius:12px;font-size:14px;font-weight:600;transition:background .2s,color .2s,transform .2s var(--ease-out)}
+.dash-nav a:hover{transform:translateX(3px)}
+.dash-nav a.active{background:var(--green);color:#fff;box-shadow:0 6px 18px rgba(26,122,74,.28)}
+.dash-nav a .dn-icon{font-size:18px;width:22px}
+
+/* ===== LAYOUT: SETTINGS SIDEBAR ===== */
+.admin-sidebar{padding:24px 0 32px}
+.admin-sidebar-groups{padding:0 12px}
+.admin-sidebar-title{padding:16px 12px 6px}
+.admin-nav{display:flex;flex-direction:column;gap:2px}
+.admin-nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;font-size:14px;font-weight:500;color:rgba(255,255,255,.62);transition:background .2s,color .2s,transform .2s var(--ease-out)}
+.admin-nav a:hover{background:rgba(255,255,255,.07);color:#fff;transform:translateX(3px)}
+.admin-nav a.active{background:var(--green);color:#fff}
+.admin-nav a .an-icon{font-size:16px;width:20px}
+.admin-main .card,.admin-main .settings-row{transition:border-color .2s,box-shadow .2s}
+.admin-main .settings-row:hover{border-color:var(--green-mid);box-shadow:0 6px 20px rgba(0,0,0,.05)}
+
+@media(max-width:1024px){
+  .dash-sidebar{display:block;padding:10px 0;border-right:none;border-bottom:1px solid var(--border);position:sticky;top:68px;z-index:50;background:var(--white)}
+  .dash-sidebar-title{display:none}
+  .dash-nav{flex-direction:row;overflow-x:auto;scrollbar-width:none;padding:0 5%;gap:6px}
+  .dash-nav::-webkit-scrollbar{display:none}
+  .dash-nav a{flex-shrink:0;white-space:nowrap;padding:9px 14px;font-size:13px}
+  .dash-nav a:hover{transform:none}
+  .admin-sidebar{display:block;padding:14px 0 12px}
+  .admin-profile{display:flex;align-items:center;gap:12px;padding:0 5% 12px;margin-bottom:8px}
+  .admin-avatar{margin-bottom:0;width:44px;height:44px;font-size:18px;flex-shrink:0}
+  .admin-sidebar-groups{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 5%}
+  .admin-sidebar-groups::-webkit-scrollbar{display:none}
+  .admin-sidebar-groups .admin-sidebar-title{display:none}
+  .admin-nav{flex-direction:row;gap:6px}
+  .admin-nav a{flex-shrink:0;white-space:nowrap;padding:8px 12px;font-size:13px;background:rgba(255,255,255,.06)}
+  .admin-nav a:hover{transform:none}
+}
+
+/* ===== LAYOUT: GENERAL TIDY-UP ===== */
+.wallet-header,.dash-greeting{gap:16px;flex-wrap:wrap}
+.cart-summary,.purchase-form-card,.kyc-card,.auth-card,.dash-panel,.card{box-shadow:0 1px 2px rgba(17,26,20,.04),0 8px 24px rgba(17,26,20,.04)}
+.coupon-card-grid,.wallet-coupons-grid{align-items:stretch}
+.coupon-card,.wallet-coupon{display:flex;flex-direction:column}
+.coupon-card .cc-footer,.wallet-coupon .wc-footer{margin-top:auto}
+.cc-footer{gap:8px}
+.form-input,.form-select,.form-textarea{transition:border-color .2s,box-shadow .2s}
+.form-input:focus,.form-select:focus,.form-textarea:focus{box-shadow:0 0 0 4px rgba(46,160,106,.14)}
+
+/* ===== MOTION: page enter ===== */
+.page.active{animation:pageIn .55s var(--ease-out) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ===== MOTION: scroll reveal (motion.js adds .reveal then .in) ===== */
+/* Uses the separate translate/scale properties so `transform` stays free for hover/tilt effects. */
+.reveal{opacity:0;translate:0 22px;scale:.985;transition:opacity .7s var(--ease-out),translate .7s var(--ease-out),scale .7s var(--ease-out),transform .35s var(--ease-out),box-shadow .3s,border-color .2s,background .2s;transition-delay:calc(var(--i,0) * 70ms)}
+.reveal.in{opacity:1;translate:none;scale:none}
+
+/* ===== MOTION: hero ===== */
+.hero h1 .word{display:inline-block;opacity:0;transform:translateY(0.5em) rotate(2deg);animation:wordIn .8s var(--ease-out) forwards;animation-delay:calc(var(--w) * 90ms + 120ms)}
+@keyframes wordIn{to{opacity:1;transform:none}}
+.hero h1 .hl{background:linear-gradient(90deg,var(--green-mid),#7fd8a8,var(--green-mid));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 5s linear infinite}
+.hero h1 .hl.word{animation:wordIn .8s var(--ease-out) forwards,sheen 5s linear infinite;animation-delay:calc(var(--w) * 90ms + 120ms),0s}
+@keyframes sheen{to{background-position:200% center}}
+.hero-visual{perspective:1000px}
+.coupon-stack{transition:transform .5s var(--ease-out);transform:rotateX(var(--ry,0deg)) rotateY(var(--rx,0deg))}
+.coupon-stack .c-main{transition:box-shadow .4s}
+.coupon-stack:hover .c-main{box-shadow:0 24px 60px rgba(26,122,74,.18)}
+.c-main::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.55),transparent 45%);opacity:.0;transition:opacity .3s}
+.coupon-stack:hover .c-main::after{opacity:1}
+
+/* ===== MOTION: tilt cards (motion.js sets --rx/--ry/--gx/--gy) ===== */
+.tilt{transform:perspective(900px) rotateX(var(--ry,0deg)) rotateY(var(--rx,0deg)) translateY(var(--lift,0px));transition:transform .35s var(--ease-out),box-shadow .35s,border-color .2s;will-change:transform}
+.tilt.is-tilting{transition:transform .08s linear,box-shadow .35s,border-color .2s}
+.coupon-card.tilt:hover,.wallet-coupon.tilt:hover{--lift:-4px;box-shadow:0 18px 40px rgba(17,26,20,.10)}
+/* Glow sits behind the content via isolation + z-index:-1, so children keep their own positioning. */
+.tilt{isolation:isolate}
+.tilt:not(.step-card)::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(320px circle at var(--gx,50%) var(--gy,50%),rgba(46,160,106,.08),transparent 60%);opacity:0;transition:opacity .3s;z-index:-1}
+.tilt:hover::before{opacity:1}
+
+/* ===== MOTION: spotlight on dark sections ===== */
+.cats-bg,.cta-box,.shop-hero,.about-hero,.swap-hero{position:relative;overflow:hidden}
+.spotlight{isolation:isolate}
+.spotlight::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(600px circle at var(--mx,50%) var(--my,50%),rgba(46,160,106,.16),transparent 45%);opacity:0;transition:opacity .4s;z-index:-1}
+.spotlight:hover::after{opacity:1}
+
+/* ===== MOTION: buttons ===== */
+.btn,.filter-btn,.pay-opt,.chat-chips button,.wc-chip{position:relative;overflow:hidden;transition:all .2s var(--ease-out)}
+.btn:active,.filter-btn:active,.cart-btn:active,.more-btn:active,.pay-opt:active{transform:scale(.96)}
+.btn-primary:hover,.btn-gold:hover{box-shadow:0 8px 22px rgba(26,122,74,.28);transform:translateY(-1px)}
+.btn-gold:hover{box-shadow:0 8px 22px rgba(245,166,35,.35)}
+.ripple{position:absolute;border-radius:50%;transform:scale(0);background:currentColor;opacity:.25;pointer-events:none;animation:ripple .6s var(--ease-out)}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+.filter-btn.active{animation:pop .35s var(--ease-spring)}
+@keyframes pop{0%{transform:scale(.92)}100%{transform:scale(1)}}
+.cart-count.bump{animation:bump .5s var(--ease-spring)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.5)}100%{transform:scale(1)}}
+
+/* ===== MOTION: nav ===== */
+body > nav{transition:box-shadow .3s,background .3s,height .3s}
+body.scrolled > nav{box-shadow:0 6px 24px rgba(17,26,20,.08)}
+.nav-links a{position:relative}
+.nav-links a::after{content:'';position:absolute;left:14px;right:14px;bottom:4px;height:2px;border-radius:2px;background:var(--green);transform:scaleX(0);transition:transform .3s var(--ease-out)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--green),var(--green-mid),var(--gold));z-index:1000;pointer-events:none}
+.more-dropdown.open,.notif-panel.open{animation:dropIn .25s var(--ease-out)}
+@keyframes dropIn{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+.more-dropdown a{transition:background .15s,color .15s,padding-left .2s var(--ease-out)}
+.more-dropdown a:hover{padding-left:18px}
+
+/* ===== MOTION: toast, modal, misc ===== */
+.toast{transition:opacity .35s var(--ease-out),transform .45s var(--ease-spring)}
+.toast:not(.show){transform:translateY(16px) scale(.96)}
+.modal-overlay.open .modal-box,.palette-overlay.open .palette-box{animation:modalIn .35s var(--ease-spring)}
+@keyframes modalIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+.chart-bar,.grow-bar{transform-origin:bottom}
+.cat-pill{transition:all .25s var(--ease-out)}
+.cat-pill:hover{transform:translateY(-3px)}
+.cat-pill:hover .cat-emoji{animation:wiggle .5s ease}
+@keyframes wiggle{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.step-card:hover .step-icon,.val-card:hover .val-icon{animation:floatY 1.2s ease-in-out infinite}
+.step-num{transition:color .3s,transform .4s var(--ease-out)}
+.step-card:hover .step-num{color:var(--green-mid);opacity:.25;transform:scale(1.1)}
+.swap-arrow-btn{animation:spinPulse 3.2s ease-in-out infinite}
+@keyframes spinPulse{0%,70%,100%{transform:rotate(0)}85%{transform:rotate(180deg)}}
+.swap-card-select.filled{animation:pop .4s var(--ease-spring)}
+
+/* ===== NAVBAR ICON BUTTONS (v2.2) ===== */
+.nav-right .cart-btn,.nav-right .more-btn{width:42px;height:42px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;background:var(--white);border:1.5px solid var(--border);color:var(--text);overflow:visible;position:relative;transition:color .2s,border-color .2s,background .2s,transform .2s var(--ease-out),box-shadow .2s}
+.nav-right .cart-btn:hover,.nav-right .more-btn:hover{color:var(--green);border-color:var(--green-mid);background:var(--green-light);transform:translateY(-1px);box-shadow:0 6px 16px rgba(26,122,74,.14)}
+.nav-right .cart-btn:active,.nav-right .more-btn:active{transform:scale(.94)}
+.nav-icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nav-icon .fill{fill:currentColor;stroke:none}
+.nav-right .cart-count{top:-7px;right:-7px;min-width:20px;width:auto;height:20px;padding:0 5px;border-radius:100px;font-size:11px;font-weight:800;line-height:20px;color:#fff;box-shadow:0 0 0 2.5px var(--white);font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center}
+.badge-cart{background:var(--gold)}
+.badge-wallet{background:var(--green)}
+.notif-count{background:var(--danger)}
+@media(max-width:600px){
+  .nav-right .cart-btn,.nav-right .more-btn{width:38px;height:38px;padding:0;border-radius:11px}
+  body > nav .nav-right{gap:clamp(8px,3vw,12px)}
+  .nav-right .cart-count{top:-8px;right:-8px;min-width:18px;height:18px;line-height:18px;font-size:10px;padding:0 4px}
+  .nav-icon{width:18px;height:18px}
+  .nav-right .wallet-btn{display:none}
+}
+
+/* ===== SPACING & READABILITY (v2.3) ===== */
+/* The original weight 300 reads too faint; lift light text to 400. */
+[style*="font-weight:300"]{font-weight:400!important}
+.hero-desc,.section-sub,.step-card p,.val-card p,.team-role,.trust-desc,.cta-box p,.shop-hero p,.about-hero p,
+.legal-page p,.legal-page ul li,.footer-brand p,.footer-links-group a,.ds-label,.ws-label,.admin-section-sub,.kyc-panel-sub,
+.rt-desc,.tfa-method-desc,.settings-row-info .sr-desc,.dash-greeting p,.hero-stat span,.cat-count,.footer-bottom p,.trust-desc{font-weight:400}
+body{line-height:1.6}
+.hero-desc{font-size:16.5px;line-height:1.7;color:var(--muted)}
+
+/* Vertical rhythm */
+.hero{padding:72px 5% 36px;gap:56px}
+.hero-badge{margin-bottom:20px}
+.hero h1{margin-bottom:20px}
+.hero-desc{margin-bottom:30px}
+.hero-stats{margin-top:36px;padding-top:24px;gap:36px}
+.section{padding:64px 5%}
+.section-label{margin-bottom:10px;letter-spacing:2.4px}
+.section-title{margin-bottom:12px}
+.section-sub{margin-bottom:40px}
+.cats-bg{padding:72px 5%}
+.cats-bg .section-sub{margin-bottom:36px!important}
+.trust-strip{padding:26px 5%}
+.cta-section{padding:72px 5% 80px}
+.cta-box{padding:64px 6%}
+.cta-box h2{margin-bottom:12px}
+.cta-box p{margin-bottom:28px}
+
+/* Cards */
+.steps-grid{gap:20px}
+.step-card{padding:28px 26px 30px;border-radius:18px}
+.step-icon{margin-bottom:16px;border-radius:14px}
+.step-card h3{font-size:18px;margin-bottom:8px;letter-spacing:-.2px}
+.step-card p{line-height:1.65}
+.step-num{top:16px;right:22px;font-size:50px;letter-spacing:-1px}
+.cats-grid{gap:12px}
+.cat-pill{padding:18px 18px;border-radius:14px}
+.val-card,.team-card{border-radius:18px}
+.coupon-card{border-radius:18px;padding:20px 20px 18px}
+.cc-header{margin-bottom:14px;gap:10px}
+.cc-code-box{margin-bottom:14px}
+.ds-card,.wallet-stat,.dash-panel{border-radius:16px}
+.dash-stats-row{gap:16px}
+.dash-grid-2{gap:20px}
+.wallet-grid{gap:16px}
+
+/* Headings */
+h1,h2,h3,.section-title,.cc-name,.trend-name,.wc-name,.cart-item-name{font-family:var(--font-display)}
+.cc-name,.wc-name,.trend-name,.cart-item-name,.swap-item-name{font-weight:700;letter-spacing:-.1px}
+.section-title{font-weight:800}
+.hero h1{font-weight:800}
+
+@media(max-width:900px){
+  .hero{padding:48px 5% 28px}
+  .section{padding:52px 5%}
+  .cats-bg{padding:56px 5%}
+}
+@media(max-width:600px){
+  .section{padding:44px 5%}
+  .section-sub{margin-bottom:28px}
+  .hero-stats{gap:22px;flex-wrap:wrap}
+  .cta-section{padding:48px 5% 56px}
+  .cta-box{padding:44px 6%;border-radius:20px}
+}
+
+@media(max-width:340px){body > nav .logo-text{display:none}}
+
+/* Wallet stats: one row of four on wide screens */
+@media(min-width:901px){.wallet-grid{grid-template-columns:repeat(4,1fr)}}
+.wallet-stat{padding:18px 20px}
+
+/* Recommendation cards */
+.reco-row{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.reco-card{align-items:center;gap:14px;padding:14px 16px;border-radius:16px}
+.reco-card .cc-icon{flex-shrink:0;width:44px;height:44px;border-radius:12px;background:var(--white);font-size:21px}
+.reco-text{flex:1;min-width:0}
+.reco-brand{font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--dark);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reco-disc{font-size:12.5px;font-weight:700;color:var(--green);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reco-why{font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ===== CONFETTI (motion.js celebrate()) ===== */
+.confetti{position:fixed;top:0;left:0;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:9998;will-change:transform,opacity}
+
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;translate:none;scale:none}
+  .hero h1 .word{opacity:1;transform:none;animation:none}
+  .tilt{transform:none!important}
+  .swap-arrow-btn{animation:none}
+}
+
+/* Logged-out visitors only see the login/sign-up screens. */
+body:not(.logged-in) .nav-links,body:not(.logged-in) .nav-right .cart-btn,body:not(.logged-in) #more-menu-wrap,
+body:not(.logged-in) .bottom-nav,body:not(.logged-in) .chat-fab{display:none!important}
+body:not(.logged-in) .nav-right .btn-sm{display:inline-flex!important}
+body:not(.logged-in){padding-bottom:0}
+
+/* Auth extras */
+.otp-input{font-size:24px;letter-spacing:10px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.reset-note{margin-top:16px;background:var(--green-light);border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--green);line-height:1.6}
+.reset-dev{display:block;color:var(--muted);font-size:12px;margin-top:6px}
+
+/* Profile photo + 2FA setup */
+.profile-photo{width:72px;height:72px;border-radius:50%;background:var(--green-light);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;overflow:hidden;box-shadow:0 0 0 3px var(--white),0 0 0 4.5px var(--border)}
+.profile-photo img,.nav-avatar img,.admin-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.nav-avatar,.admin-avatar{overflow:hidden;padding:0}
+.tfa-help{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:4px}
+.tfa-steps{padding-left:20px;font-size:13.5px;color:var(--text);line-height:1.7;margin-bottom:14px}
+.tfa-qr{display:flex;justify-content:center;padding:12px;background:#fff;border:1px solid var(--border);border-radius:16px;margin-bottom:12px}
+.tfa-qr img{display:block;width:200px;height:200px}
+.tfa-key{display:flex;flex-direction:column;align-items:center;gap:4px;margin-bottom:16px;font-size:12px;color:var(--muted)}
+.tfa-key code{font-family:ui-monospace,Consolas,monospace;font-size:15px;letter-spacing:1.5px;color:var(--dark);background:var(--bg);border:1px dashed var(--border);border-radius:8px;padding:6px 10px;user-select:all}
+.tfa-method:not([data-method="app"]){opacity:.55}
+
+/* KYC selfie + uploads */
+.selfie-box{position:relative;width:100%;aspect-ratio:4/3;background:var(--bg);border-radius:14px;border:1.5px solid var(--border);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.selfie-box video,.selfie-box img{width:100%;height:100%;object-fit:cover;display:block}
+.selfie-box video{transform:scaleX(-1)}
+.selfie-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center}
+.selfie-actions{display:flex;justify-content:center;margin-top:10px}
+.upload-box.is-done{border-style:solid;border-color:var(--green-mid);background:var(--green-light)}
+
+.upload-estimate-sub{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+
+/* Admin console extras */
+.console-docs{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--muted)}
+.console-docs a{color:var(--green);font-weight:600;text-decoration:none;background:var(--green-light);padding:3px 9px;border-radius:100px}
+.console-form{display:grid;grid-template-columns:150px 150px 110px 1fr auto;gap:8px;margin-bottom:12px}
+.console-note{font-size:13px;color:var(--muted);margin-bottom:12px}
+.console-mail{border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.console-mail summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13.5px;color:var(--dark)}
+.console-mail summary span{font-size:12px;color:var(--muted)}
+.console-mail pre{white-space:pre-wrap;word-break:break-all;font-family:inherit;font-size:13px;color:var(--text);margin-top:10px}
+@media(max-width:900px){.console-form{grid-template-columns:1fr 1fr}#news-title{grid-column:1/-1}}
+
+/* DropBot scrolling fix: a flex child needs min-height:0 to scroll instead of growing. */
+.chat-panel{min-height:0}
+.chat-log{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.chat-log::-webkit-scrollbar{width:6px}
+.chat-log::-webkit-scrollbar-thumb{background:var(--border);border-radius:6px}
+.chat-head,.chat-chips,.chat-form{flex-shrink:0}
+.chat-chips{scrollbar-width:thin;scrollbar-color:var(--border) transparent;padding-bottom:6px;scroll-behavior:smooth;overscroll-behavior:contain}
+.chat-chips::-webkit-scrollbar{display:block;height:4px}
+.chat-chips::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}

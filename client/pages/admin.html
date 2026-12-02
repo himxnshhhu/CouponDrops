@@ -1,0 +1,234 @@
+<!-- ===== ADMIN / SETTINGS ===== -->
+<div class="page" id="page-admin">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-profile">
+        <div class="admin-avatar" id="admin-sidebar-avatar">👤</div>
+        <div class="admin-name" id="admin-sidebar-name">Himanshu Tatiwal</div>
+        <div class="admin-role" id="admin-sidebar-role">Member · Verified ✅</div>
+      </div>
+      <div class="admin-sidebar-groups">
+        <div class="admin-sidebar-title">Account</div>
+        <nav class="admin-nav">
+          <a class="active" title="Profile" aria-label="Profile" onclick="switchAdmin(this,'profile')"><span class="an-icon">👤</span><span class="an-label">Profile</span></a>
+          <a title="Username" aria-label="Username" onclick="switchAdmin(this,'username')"><span class="an-icon">✏️</span><span class="an-label">Username</span></a>
+          <a title="Password" aria-label="Password" onclick="switchAdmin(this,'password')"><span class="an-icon">🔑</span><span class="an-label">Password</span></a>
+          <a title="Two-Factor Authentication" aria-label="Two-Factor Authentication" onclick="switchAdmin(this,'2fa')"><span class="an-icon">🛡️</span><span class="an-label">Two-Factor Authentication</span></a>
+          <a title="Notifications" aria-label="Notifications" onclick="switchAdmin(this,'notifications')"><span class="an-icon">🔔</span><span class="an-label">Notifications</span></a>
+        </nav>
+        <div class="admin-sidebar-title" style="margin-top:12px">Support</div>
+        <nav class="admin-nav">
+          <a title="Privacy" aria-label="Privacy" onclick="switchAdmin(this,'privacy-s')"><span class="an-icon">🔐</span><span class="an-label">Privacy</span></a>
+          <a title="Payment Methods" aria-label="Payment Methods" onclick="switchAdmin(this,'payment')"><span class="an-icon">💳</span><span class="an-label">Payment Methods</span></a>
+          <a title="Linked Accounts" aria-label="Linked Accounts" onclick="switchAdmin(this,'linked')"><span class="an-icon">🔗</span><span class="an-label">Linked Accounts</span></a>
+          <a title="Appearance" aria-label="Appearance" onclick="switchAdmin(this,'theme')"><span class="an-icon">🎨</span><span class="an-label">Appearance</span></a>
+          <a title="Language & Region" aria-label="Language & Region" onclick="switchAdmin(this,'language')"><span class="an-icon">🌐</span><span class="an-label">Language & Region</span></a>
+        </nav>
+        <div class="admin-sidebar-title" style="margin-top:12px">Preferences</div>
+        <nav class="admin-nav">
+          <a title="Help & Support" aria-label="Help & Support" onclick="switchAdmin(this,'help')"><span class="an-icon">❓</span><span class="an-label">Help & Support</span></a>
+          <a title="Feedback" aria-label="Feedback" onclick="switchAdmin(this,'feedback')"><span class="an-icon">💬</span><span class="an-label">Feedback</span></a>
+          <a title="Danger Zone" aria-label="Danger Zone" onclick="switchAdmin(this,'danger')"><span class="an-icon" style="color:var(--danger)">⚠️</span><span class="an-label">Danger Zone</span></a>
+        </nav>
+      </div>
+    </aside>
+    <main class="admin-main">
+      <!-- Profile -->
+      <div class="admin-section active" id="admin-profile">
+        <div class="admin-section-title">Profile Information</div>
+        <div class="admin-section-sub">Manage your public profile and personal details.</div>
+        <div class="card" style="max-width:560px">
+          <div style="display:flex;align-items:center;gap:20px;margin-bottom:28px;padding-bottom:24px;border-bottom:1px solid var(--border)">
+            <div class="profile-photo" id="profile-photo">👤</div>
+            <div>
+              <div style="font-weight:600;font-size:15px;color:var(--dark);margin-bottom:4px">Profile Photo</div>
+              <div style="font-size:13px;color:var(--muted);margin-bottom:10px;font-weight:300">JPG or PNG, max 5MB</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-outline btn-sm" onclick="pickAvatar(this)">Upload Photo</button><button class="btn btn-outline btn-sm" id="remove-photo-btn" hidden onclick="removeAvatar(this)">Remove</button></div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">First Name <span class="req">*</span></label><input class="form-input" type="text" value="Abc" data-field="firstName"></div>
+            <div class="form-group"><label class="form-label">Last Name <span class="req">*</span></label><input class="form-input" type="text" value="xyz" data-field="lastName"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" type="email" value="abc@email.com" data-field="email" required></div>
+          <div class="form-group"><label class="form-label">Phone Number</label><input class="form-input" type="tel" value="+91 9876543210" data-field="phone"></div>
+          <div class="form-group"><label class="form-label">Bio</label><textarea class="form-textarea" style="min-height:80px" placeholder="Tell the community a bit about yourself..." data-field="bio"></textarea></div>
+          <button class="btn btn-primary" onclick="saveProfile(this)">Save Changes</button>
+        </div>
+      </div>
+      <!-- Username -->
+      <div class="admin-section" id="admin-username">
+        <div class="admin-section-title">Change Username</div>
+        <div class="admin-section-sub">Your username is visible to others on the platform.</div>
+        <div class="card" style="max-width:480px">
+          <div class="form-group"><label class="form-label">Current Username</label><input class="form-input" type="text" value="@abc_drops" id="current-username" readonly style="background:var(--bg);color:var(--muted)"></div>
+          <div class="form-group"><label class="form-label">New Username <span class="req">*</span></label><input class="form-input" type="text" placeholder="@yournewusername" data-field="username"><div class="form-hint">Letters, numbers and underscores only. Min 3 characters.</div></div>
+          <div class="form-group"><label class="form-label">Confirm Password <span class="req">*</span></label><input class="form-input" type="password" placeholder="Enter your current password" data-field="password"></div>
+          <div style="background:var(--gold-light);border:1px solid #f0d9a8;border-radius:10px;padding:12px 16px;font-size:13px;color:#b07a10;margin-bottom:20px">⚠️ You can change your username once every 30 days.</div>
+          <button class="btn btn-primary" onclick="saveUsername(this)">Update Username</button>
+        </div>
+      </div>
+      <!-- Password -->
+      <div class="admin-section" id="admin-password">
+        <div class="admin-section-title">Change Password</div>
+        <div class="admin-section-sub">Use a strong, unique password to protect your account.</div>
+        <div class="card" style="max-width:480px">
+          <div class="form-group">
+            <label class="form-label">Current Password <span class="req">*</span></label>
+            <div class="password-wrap"><input class="form-input" type="password" id="curr-pw" placeholder="Your current password"><button class="password-toggle" onclick="togglePw('curr-pw',this)">👁</button></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">New Password <span class="req">*</span></label>
+            <div class="password-wrap"><input class="form-input" type="password" id="new-pw" placeholder="Min. 8 characters"><button class="password-toggle" onclick="togglePw('new-pw',this)">👁</button></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirm New Password <span class="req">*</span></label>
+            <div class="password-wrap"><input class="form-input" type="password" id="conf-pw" placeholder="Re-enter new password"><button class="password-toggle" onclick="togglePw('conf-pw',this)">👁</button></div>
+          </div>
+          <div style="background:var(--green-light);border:1px solid #c2dfd0;border-radius:10px;padding:12px 16px;font-size:13px;color:var(--green);margin-bottom:20px">
+            <div style="font-weight:600;margin-bottom:6px">Password requirements:</div>
+            <div style="font-weight:300;line-height:1.8">✓ At least 8 characters · ✓ One uppercase letter · ✓ One number · ✓ One special character</div>
+          </div>
+          <button class="btn btn-primary" onclick="savePassword(this)">Update Password</button>
+        </div>
+      </div>
+      <!-- 2FA -->
+      <div class="admin-section" id="admin-2fa">
+        <div class="admin-section-title">Two-Factor Authentication</div>
+        <div class="admin-section-sub">Add an extra layer of security to your account.</div>
+        <div class="card" style="max-width:560px">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--border);margin-bottom:20px">
+            <div><div style="font-weight:600;font-size:15px;color:var(--dark)">Two-Factor Authentication</div><div style="font-size:13px;color:var(--muted);font-weight:300;margin-top:2px">Status: <span id="tfa-status" style="color:var(--danger);font-weight:600">Disabled</span></div></div>
+            <button class="btn btn-primary btn-sm" id="tfa-action" onclick="toggleTFA()">Turn on</button>
+          </div>
+          <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:12px">2FA Method</div>
+          <div class="tfa-methods">
+            <div class="tfa-method selected" data-method="app" onclick="selectTFA(this)"><div class="tfa-method-icon">📱</div><div class="tfa-method-title">Authenticator App</div><div class="tfa-method-desc">Use Google Authenticator or Authy</div></div>
+            <div class="tfa-method" data-method="sms" onclick="selectTFA(this)"><div class="tfa-method-icon">💬</div><div class="tfa-method-title">SMS / WhatsApp</div><div class="tfa-method-desc">Get a code via text message</div></div>
+            <div class="tfa-method" data-method="email" onclick="selectTFA(this)"><div class="tfa-method-icon">📧</div><div class="tfa-method-title">Email OTP</div><div class="tfa-method-desc">One-time code to your email</div></div>
+            <div class="tfa-method" data-method="key" onclick="selectTFA(this)"><div class="tfa-method-icon">🔑</div><div class="tfa-method-title">Hardware Key</div><div class="tfa-method-desc">YubiKey or FIDO2 device</div></div>
+          </div>
+                    <div class="tfa-help">Works with Google Authenticator, Microsoft Authenticator, Authy and 1Password. SMS, email codes and hardware keys need paid delivery services and aren't available in this version.</div>
+        </div>
+      </div>
+      <!-- Notifications -->
+      <div class="admin-section" id="admin-notifications">
+        <div class="admin-section-title">Notification Preferences</div>
+        <div class="admin-section-sub">Control what alerts and updates you receive.</div>
+        <div style="max-width:560px;display:flex;flex-direction:column;gap:12px">
+
+          <div class="settings-row">
+            <div class="settings-row-info"><div class="sr-title">Notifications</div><div class="sr-desc">In-app alerts for rewards, expiring coupons, swaps and reviews.</div></div>
+            <label class="toggle-switch"><input type="checkbox" checked id="pref-notify" onchange="savePref('notifyEnabled',this.checked)"><span class="toggle-slider"></span></label>
+          </div>
+        </div>
+      </div>
+      <!-- Privacy -->
+      <div class="admin-section" id="admin-privacy-s">
+        <div class="admin-section-title">Privacy Settings</div>
+        <div class="admin-section-sub">Control your data and how others see you.</div>
+        <div style="max-width:560px;display:flex;flex-direction:column;gap:12px">
+          
+         
+          <div class="settings-row">
+            <div class="settings-row-info"><div class="sr-title">Show me in the live swap feed</div><div class="sr-desc">When off, your swaps appear as "@someone".</div></div>
+            <label class="toggle-switch"><input type="checkbox" checked id="pref-privacy" onchange="savePref('privacyPublic',this.checked)"><span class="toggle-slider"></span></label>
+          </div>
+        </div>
+      </div>
+      <!-- Payment -->
+      <div class="admin-section" id="admin-payment">
+        <div class="admin-section-title">Payment Methods</div>
+        <div class="admin-section-sub">Manage your saved UPI IDs and cards.</div>
+        <div style="max-width:560px">
+          <div id="payment-methods-list"></div>
+          <button class="btn btn-primary" onclick="openAddPayment()">+ Add Payment Method</button>
+        </div>
+      </div>
+      <!-- Linked Accounts -->
+      <div class="admin-section" id="admin-linked">
+        <div class="admin-section-title">Linked Accounts</div>
+        <div class="admin-section-sub">Connect third-party accounts for faster login and sync.</div>
+        <div style="max-width:560px;display:flex;flex-direction:column;gap:12px">
+
+          <div class="settings-row">
+            <div class="settings-row-info"><div class="sr-title">Google</div><div class="sr-desc">Use your Google account to sign in faster (demo link only).</div></div>
+            <button class="btn btn-primary btn-sm" id="pref-google" data-account="Google" onclick="toggleLinkedAccount(this)">connect</button>
+          </div>
+        </div>
+      </div>
+      <!-- Appearance -->
+      <div class="admin-section" id="admin-theme">
+        <div class="admin-section-title">Appearance</div>
+        <div class="admin-section-sub">Choose how Coupon Drops looks for you.</div>
+        <div style="max-width:560px;display:flex;flex-direction:column;gap:12px">
+          <div class="settings-row">
+            <div class="settings-row-info"><div class="sr-title">Dark mode</div><div class="sr-desc">Easier on the eyes at night. Saved to your account.</div></div>
+            <label class="toggle-switch"><input type="checkbox" id="pref-dark" onchange="setThemeFromToggle(this.checked)"><span class="toggle-slider"></span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Language -->
+      <div class="admin-section" id="admin-language">
+        <div class="admin-section-title">Language & Region</div>
+        <div class="admin-section-sub">Set your language, timezone, and currency preferences.</div>
+        <div class="card" style="max-width:480px">
+          <div class="form-group"><label class="form-label">Language</label><select class="form-select" data-field="language"><option>English (India)</option><option>Hindi</option><option>Tamil</option><option>Telugu</option><option>Kannada</option><option>Marathi</option></select></div>
+          <div class="form-group"><label class="form-label">Currency</label><select class="form-select" data-field="currency"><option>INR (₹)</option><option>USD ($)</option><option>EUR (€)</option></select></div>
+          <div class="form-group"><label class="form-label">Timezone</label><select class="form-select" data-field="timezone"><option>IST (UTC+5:30)</option><option>UTC</option><option>PST (UTC-8)</option></select></div>
+          <div class="form-group"><label class="form-label">Date Format</label><select class="form-select" data-field="dateFormat"><option>DD/MM/YYYY</option><option>MM/DD/YYYY</option><option>YYYY-MM-DD</option></select></div>
+          <button class="btn btn-primary" onclick="saveRegion(this)">Save Preferences</button>
+        </div>
+      </div>
+      <!-- Help -->
+      <div class="admin-section" id="admin-help">
+        <div class="admin-section-title">Help & Support</div>
+        <div class="admin-section-sub">Get answers or contact our support team.</div>
+        <div style="max-width:560px;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px">
+         
+          <div class="card help-card" onclick="openChat()">
+            <div style="font-size:28px;margin-bottom:8px">🤖</div>
+            <div style="font-weight:600;font-size:14px;color:var(--dark);margin-bottom:4px">Ask DropBot</div>
+            <div style="font-size:12px;color:var(--muted);font-weight:300">Instant answers about points, swaps and KYC</div>
+          </div>
+          <div class="card help-card" onclick="showPage('report')">
+            <div style="font-size:28px;margin-bottom:8px">🚩</div>
+            <div style="font-weight:600;font-size:14px;color:var(--dark);margin-bottom:4px">Report a problem</div>
+            <div style="font-size:12px;color:var(--muted);font-weight:300">Invalid codes, fraud or misconduct</div>
+          </div>
+        </div>
+        <div class="card" style="max-width:560px">
+          <div style="font-weight:600;font-size:15px;color:var(--dark);margin-bottom:16px">Send a Support Ticket</div>
+          <div class="form-group"><label class="form-label">Subject <span class="req">*</span></label><input class="form-input" type="text" placeholder="Brief description of your issue" data-field="subject"></div>
+          <div class="form-group"><label class="form-label">Message <span class="req">*</span></label><textarea class="form-textarea" placeholder="Describe your issue in detail..." data-field="message"></textarea></div>
+          <button class="btn btn-primary" onclick="submitTicket(this)">Submit Ticket</button>
+        </div>
+      </div>
+      <!-- Feedback -->
+      <div class="admin-section" id="admin-feedback">
+        <div class="admin-section-title">Send Feedback</div>
+        <div class="admin-section-sub">Help us make Coupon Drops better.</div>
+        <div class="card" style="max-width:480px">
+          <div class="form-group"><label class="form-label">Feedback Type</label>
+            <select class="form-select" data-field="type"><option>Feature Request</option><option>Bug Report</option><option>General Feedback</option><option>Praise</option><option>Other</option></select>
+          </div>
+
+          
+          <div class="form-group"><label class="form-label">Your Feedback <span class="req">*</span></label><textarea class="form-textarea" placeholder="Tell us what you think..." data-field="message"></textarea></div>
+          <button class="btn btn-primary" onclick="submitFeedback(this)">Send Feedback</button>
+        </div>
+      </div>
+      <!-- Danger Zone -->
+      <div class="admin-section" id="admin-danger">
+        <div class="admin-section-title">Danger Zone</div>
+        <div class="admin-section-sub">Irreversible account actions.</div>
+        <div class="danger-zone" style="max-width:560px">
+          <h3>Delete Account</h3>
+          <p>Permanently delete your account, wallet, points and all associated data. This action cannot be undone.</p>
+          <button class="btn btn-danger" onclick="deleteAccount()">Delete My Account</button>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

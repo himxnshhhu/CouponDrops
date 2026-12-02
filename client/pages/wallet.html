@@ -1,0 +1,39 @@
+<!-- ===== WALLET ===== -->
+<div class="page" id="page-wallet">
+  <div class="wallet-wrap">
+    <div class="wallet-header">
+      <div>
+        <h1>My Wallet</h1>
+        <p style="font-size:14px;color:var(--muted);font-weight:300;margin-top:4px">All your purchased coupons and points balance.</p>
+      </div>
+      <button class="btn btn-primary" onclick="showPage('shop')">+ Buy More</button>
+    </div>
+    <div class="wallet-balance-card">
+      <div class="wbc-left">
+        <div class="wbc-label">Points Balance</div>
+        <div class="wbc-pts" id="wallet-pts-display">2,460 pts</div>
+        <div class="wbc-sub" id="wallet-inr-display">≈ ₹246 redeemable value</div>
+      </div>
+      <div class="wbc-actions">
+        <button class="btn" onclick="openWithdraw()">🏦 Withdraw</button>
+        <button class="btn" onclick="showPage('swap')">🔄 Swap</button>
+        <button class="btn" onclick="showPage('shop')">🛒 Buy More</button>
+      </div>
+    </div>
+    <div class="wallet-grid">
+      <div class="wallet-stat"><div class="ws-icon">🎟</div><div class="ws-val" id="wallet-coupon-count">0</div><div class="ws-label">Coupons in wallet</div></div>
+      <div class="wallet-stat"><div class="ws-icon">💸</div><div class="ws-val" id="wallet-saved">₹1,840</div><div class="ws-label">Total saved this month</div></div>
+      <div class="wallet-stat"><div class="ws-icon">📤</div><div class="ws-val" id="wallet-uploads">3</div><div class="ws-label">Coupons uploaded</div></div>
+      <div class="wallet-stat"><div class="ws-icon">⭐</div><div class="ws-val" id="wallet-trust">Trust: 87</div><div class="ws-label">Your trust score</div></div>
+    </div>
+    <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--dark);margin-bottom:16px">Your Coupons</div>
+    <div id="wallet-coupons-container">
+      <div style="text-align:center;padding:60px 20px;color:var(--muted)">
+        <div style="font-size:48px;margin-bottom:12px">👛</div>
+        <h3 style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--dark);margin-bottom:8px">Your wallet is empty</h3>
+        <p style="margin-bottom:20px;font-size:14px">Purchase coupons from the shop to see them here.</p>
+        <button class="btn btn-primary" onclick="showPage('shop')">Browse Coupons →</button>
+      </div>
+    </div>
+  </div>
+</div>

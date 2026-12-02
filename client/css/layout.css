@@ -1,0 +1,42 @@
+/* Coupon Drops — global layout: top navigation, section scaffolding, footer. */
+
+/* ===== NAV ===== */
+/* Scoped to the top bar: the original bare `nav` selector also restyled the dashboard and settings menus. */
+body > nav{position:sticky;top:0;z-index:200;background:rgba(255,255,255,0.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:68px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer;flex-shrink:0}
+.logo-icon{width:36px;height:36px;background:var(--green);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.logo-text{font-family:var(--font-display);font-weight:800;font-size:18px;color:var(--dark);letter-spacing:-0.5px}
+.logo-text span{color:var(--green-mid)}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:500;padding:8px 14px;border-radius:8px;transition:all 0.18s;cursor:pointer;white-space:nowrap}
+.nav-links a:hover,.nav-links a.active{background:var(--green-light);color:var(--green)}
+.nav-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.cart-btn{position:relative;background:var(--green-light);border:1.5px solid var(--border);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:18px;transition:all 0.18s}
+.cart-btn:hover{border-color:var(--green)}
+.cart-count{position:absolute;top:-6px;right:-6px;background:var(--gold);color:#fff;font-size:10px;font-weight:700;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+/* Triple-dot menu */
+.more-menu-wrap{position:relative}
+.more-btn{background:var(--green-light);border:1.5px solid var(--border);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:18px;transition:all 0.18s;line-height:1;display:flex;align-items:center;justify-content:center}
+.more-btn:hover{border-color:var(--green)}
+.more-dropdown{position:absolute;top:calc(100% + 8px);right:0;background:var(--white);border:1px solid var(--border);border-radius:14px;padding:8px;min-width:180px;box-shadow:0 8px 32px rgba(0,0,0,0.12);display:none;z-index:500}
+.more-dropdown.open{display:block;animation:fadeIn 0.15s ease}
+.more-dropdown a{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;font-size:14px;font-weight:500;color:var(--text);cursor:pointer;text-decoration:none;transition:background 0.15s}
+.more-dropdown a:hover{background:var(--green-light);color:var(--green)}
+.more-dropdown .dd-divider{height:1px;background:var(--border);margin:6px 4px}
+
+/* ===== LAYOUT ===== */
+.section{padding:70px 5%;max-width:1200px;margin:0 auto}
+.section-label{text-align:center;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--green-mid);margin-bottom:14px}
+.section-title{text-align:center;font-family:var(--font-display);font-size:clamp(26px,4vw,40px);font-weight:800;letter-spacing:-1px;color:var(--dark);margin-bottom:14px;line-height:1.15}
+.section-sub{text-align:center;color:var(--muted);font-size:15px;max-width:520px;margin:0 auto 48px;line-height:1.7;font-weight:300}
+
+/* ===== FOOTER ===== */
+footer{background:var(--dark-2);padding:50px 5% 28px}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;margin-bottom:36px;flex-wrap:wrap}
+.footer-brand p{color:rgba(255,255,255,0.35);font-size:13px;line-height:1.7;max-width:260px;margin-top:12px;font-weight:300}
+.footer-links-group h4{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:14px}
+.footer-links-group a{display:block;color:rgba(255,255,255,0.55);text-decoration:none;font-size:14px;margin-bottom:10px;transition:color 0.15s;cursor:pointer;font-weight:300}
+.footer-links-group a:hover{color:var(--green-mid)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.footer-bottom p{color:rgba(255,255,255,0.25);font-size:12px;font-weight:300}

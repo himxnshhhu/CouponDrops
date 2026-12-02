@@ -1,0 +1,42 @@
+<!-- ===== SWAP ===== -->
+<div class="page" id="page-swap">
+  <div class="swap-hero">
+    <div class="swap-hero-inner">
+      <div class="hero-badge" style="margin-bottom:16px">Real-Time Swap</div>
+      <h1 style="font-family:var(--font-display);font-size:clamp(28px,4vw,42px);font-weight:800;color:#fff;letter-spacing:-1px;margin-bottom:10px">Coupon Swap Market</h1>
+      <p style="color:rgba(255,255,255,0.5);font-size:15px;font-weight:300">Exchange your coupons with other users instantly. Get what you need, give what you don't.</p>
+    </div>
+  </div>
+  <div class="swap-arena">
+    <div class="swap-layout">
+      <div>
+        <div class="swap-col-title">📤 You Offer</div>
+        <div class="swap-card-select" id="swap-offer-display" onclick="openSwapSelectModal('offer')">
+          <div style="font-size:36px;margin-bottom:10px">🎟</div>
+          <div style="font-weight:600;font-size:15px;color:var(--dark);margin-bottom:4px">Select a coupon to offer</div>
+          <div style="font-size:13px;color:var(--muted)">Pick from your wallet</div>
+        </div>
+      </div>
+      <div class="swap-arrow">
+        <button class="swap-arrow-btn" onclick="executeSwap(this)" aria-label="Confirm swap">⇄</button>
+      </div>
+      <div>
+        <div class="swap-col-title">📥 You Want</div>
+        <div class="swap-card-select" id="swap-want-display" onclick="openSwapSelectModal('want')">
+          <div style="font-size:36px;margin-bottom:10px">🔍</div>
+          <div style="font-weight:600;font-size:15px;color:var(--dark);margin-bottom:4px">Choose what you want</div>
+          <div style="font-size:13px;color:var(--muted)">Browse available swaps</div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-bottom:36px">
+      <div class="swap-quote" id="swap-quote" hidden></div>
+      <button class="btn btn-primary" style="font-size:15px;padding:13px 36px" onclick="executeSwap(this)">🔄 Confirm Swap</button>
+      <p style="font-size:12px;color:var(--muted);margin-top:10px">Swaps are instant and irreversible. Want a coupon worth more points? You pay the difference. Swapping down refunds half the difference.</p>
+    </div>
+    <div class="live-swap-feed">
+      <div class="live-feed-title"><div class="live-dot"></div> Live Swap Activity</div>
+      <div id="live-feed-list"></div>
+    </div>
+  </div>
+</div>

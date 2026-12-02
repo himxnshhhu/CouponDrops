@@ -1,0 +1,16 @@
+# docker compose up --build   →   http://localhost:3000
+services:
+  coupondrops:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file:
+      - path: server/.env
+        required: false
+    environment:
+      DB_PATH: /data/coupondrops.db
+      SECRETS_FILE: /data/secrets.env
+    volumes:
+      - coupondrops-data:/data
+volumes:
+  coupondrops-data:
