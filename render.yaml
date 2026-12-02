@@ -17,6 +17,8 @@ services:
         value: "true"
       - key: TRUST_PROXY
         value: "1"
+      - key: CLIENT_ORIGIN
+        value: https://himxnshhhu.github.io   # the GitHub Pages frontend
       - key: JWT_SECRET
         generateValue: true
       - key: CODE_ENCRYPTION_KEY

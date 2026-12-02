@@ -2,7 +2,7 @@
  * Admin Console — moderation queues and platform overview (admin role only;
  * the server enforces the role on every /api/admin call).
  */
-import { DELETE, GET, POST } from '../api.js';
+import { DELETE, GET, POST, apiUrl, authHeaders, isRemoteApi } from '../api.js';
 import { byId, esc, qsa, timeAgo, withBusy } from '../utils/helpers.js';
 import { showToast } from '../utils/toast.js';
 
@@ -78,7 +78,7 @@ async function renderTab() {
           <div style="flex:1;min-width:0">
             <div class="cart-item-name">${esc(k.full_name)} (@${esc(k.username)}) ${statusPill(k.status)}</div>
             <div class="cart-item-sub">${esc(k.doc_type)} ••${esc(k.doc_last4)} · ${esc(k.bank_name)} ••${esc(k.bank_acc_last4)} · ${esc(k.ifsc)} · DOB ${esc(k.dob)} · ${timeAgo(k.created_at)}</div>
-            <div class="console-docs">${k.documents.length ? k.documents.map(d => `<a href="/api/admin/kyc/documents/${d.id}" target="_blank" rel="noopener">📎 ${esc(d.side)} (${Math.round(d.size_bytes / 1024)} KB)</a>`).join('') : '<span>No files (seeded demo submission)</span>'}</div>
+            <div class="console-docs">${k.documents.length ? k.documents.map(d => `<a href="#" onclick="openKycDoc(${d.id});return false">📎 ${esc(d.side)} (${Math.round(d.size_bytes / 1024)} KB)</a>`).join('') : '<span>No files (seeded demo submission)</span>'}</div>
           </div>
           ${k.status === 'pending' ? actions(btn('Approve', `moderate('kyc',${k.id},'approve',this)`) + btn('Reject', `moderate('kyc',${k.id},'reject',this)`, 'btn-outline')) : ''}
         </div>`).join('') : empty('No KYC submissions.');
@@ -202,4 +202,21 @@ export async function deleteNews(id, el) {
       await renderTab();
     } catch (err) { showToast(err.message, 'error'); }
   });
+}
+
+/** Opens a KYC file in a new tab (fetched with the session, so it also works from GitHub Pages). */
+export async function openKycDoc(id) {
+  const tab = window.open('', '_blank');
+  try {
+    const res = await fetch(apiUrl(`/api/admin/kyc/documents/${id}`), {
+      credentials: isRemoteApi ? 'include' : 'same-origin', headers: authHeaders(),
+    });
+    if (!res.ok) throw new Error(`Could not open the file (${res.status}).`);
+    const url = URL.createObjectURL(await res.blob());
+    if (tab) tab.location = url; else window.location = url;
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  } catch (err) {
+    tab?.close();
+    showToast(err.message, 'error');
+  }
 }

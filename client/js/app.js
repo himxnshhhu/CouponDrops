@@ -36,7 +36,7 @@ import {
   saveProfile, saveUsername, savePassword, savePref, setThemeFromToggle, saveRegion, openAddPayment,
   addPaymentMethod, removePaymentMethod, submitTicket, submitFeedback, enableTfa, disableTfa, pickAvatar, removeAvatar,
 } from './modules/admin.js';
-import { initConsole, switchConsoleTab, moderate, resolveReport, closeTicket, publishNews, deleteNews } from './modules/console.js';
+import { initConsole, switchConsoleTab, moderate, resolveReport, closeTicket, publishNews, deleteNews, openKycDoc } from './modules/console.js';
 import { openModal, closeModal, initModal } from './modules/modal.js';
 import { initialTheme, toggleTheme } from './modules/theme.js';
 import { loadNotifications, toggleNotifications, closeNotifications, markNotificationsRead, initNotifications } from './modules/notifications.js';
@@ -78,7 +78,7 @@ const actions = {
   openAddPayment, addPaymentMethod, removePaymentMethod, submitTicket, submitFeedback,
   enableTfa, disableTfa, pickAvatar, removeAvatar,
   // admin console
-  switchConsoleTab, moderate, resolveReport, closeTicket, publishNews, deleteNews,
+  switchConsoleTab, moderate, resolveReport, closeTicket, publishNews, deleteNews, openKycDoc,
   // UI
   openModal, closeModal, toggleTheme, toggleNotifications, closeNotifications, markNotificationsRead,
   openChat, toggleChat, sendChat, sendChatSuggestion, clearChat,

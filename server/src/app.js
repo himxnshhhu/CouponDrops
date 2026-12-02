@@ -32,7 +32,7 @@ export function createApp() {
         scriptSrcAttr: ["'unsafe-inline'"],
         styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
         fontSrc: ["'self'", 'https://fonts.gstatic.com'],
-        imgSrc: ["'self'", 'data:'],
+        imgSrc: ["'self'", 'data:', 'blob:'],
         connectSrc: ["'self'", 'ws:', 'wss:'],
         workerSrc: ["'self'"],
         manifestSrc: ["'self'"],
@@ -45,6 +45,23 @@ export function createApp() {
   const BODY_LIMITS = { '/api/kyc': '16mb', '/api/account/avatar': '600kb' };
   app.use((req, res, next) => express.json({ limit: BODY_LIMITS[req.path] || '100kb' })(req, res, next));
   app.use(cookieParser());
+  // CORS, only for the frontend origins listed in CLIENT_ORIGIN.
+  app.use('/api', (req, res, next) => {
+    const origin = req.headers.origin;
+    if (origin && config.clientOrigins.includes(origin)) {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Access-Control-Allow-Credentials', 'true');
+      res.setHeader('Access-Control-Expose-Headers', 'X-Session-Token');
+      res.setHeader('Vary', 'Origin');
+      if (req.method === 'OPTIONS') {
+        res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PATCH,DELETE');
+        res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+        res.setHeader('Access-Control-Max-Age', '600');
+        return res.sendStatus(204);
+      }
+    }
+    next();
+  });
   app.use(loadUser);
 
   // Brute-force protection on login/sign-up; a general ceiling on the API.

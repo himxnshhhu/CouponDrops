@@ -10,6 +10,25 @@ export class ApiError extends Error {
   }
 }
 
+/** Backend address. Empty when the server also serves this page; set for GitHub Pages. */
+const API_BASE = (document.querySelector('meta[name="cd-api"]')?.content || '').trim().replace(/\/$/, '');
+export const isRemoteApi = Boolean(API_BASE);
+export const apiUrl = path => API_BASE + path;
+
+// A separately hosted frontend can't count on cookies (Brave and Safari block
+// third-party cookies), so it keeps the session token and sends it as a header.
+const TOKEN_KEY = 'cd_session_token';
+export function sessionToken() {
+  try { return localStorage.getItem(TOKEN_KEY) || ''; } catch { return ''; }
+}
+function saveToken(token) {
+  try { token ? localStorage.setItem(TOKEN_KEY, token) : localStorage.removeItem(TOKEN_KEY); } catch { /* storage blocked */ }
+}
+export function authHeaders() {
+  const token = isRemoteApi && sessionToken();
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
 const listeners = new Set();
 /** Called with (status) when the server says the session is gone (401). */
 export const onUnauthorized = fn => listeners.add(fn);
@@ -17,15 +36,21 @@ export const onUnauthorized = fn => listeners.add(fn);
 export async function api(method, path, body) {
   let res;
   try {
-    res = await fetch('/api' + path, {
+    res = await fetch(apiUrl('/api' + path), {
       method,
-      credentials: 'same-origin',
-      headers: body ? { 'Content-Type': 'application/json' } : {},
+      credentials: isRemoteApi ? 'include' : 'same-origin',
+      headers: { ...(body ? { 'Content-Type': 'application/json' } : {}), ...authHeaders() },
       body: body ? JSON.stringify(body) : undefined,
     });
   } catch {
-    throw new ApiError(0, 'Cannot reach the Coupon Drops server. Is it running?');
+    const pagesOnly = !isRemoteApi && location.hostname.endsWith('github.io');
+    throw new ApiError(0, pagesOnly
+      ? 'This GitHub Pages copy is not connected to a backend yet, so accounts are unavailable here.'
+      : 'Cannot reach the Coupon Drops server. Is it running?');
   }
+  const newToken = res.headers.get('X-Session-Token');
+  if (newToken) saveToken(newToken);
+  if (res.status === 401 || path === '/auth/logout') saveToken(null);
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     if (res.status === 401 && !path.startsWith('/auth/')) listeners.forEach(fn => fn(res.status));

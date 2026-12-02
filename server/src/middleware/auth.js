@@ -23,11 +23,19 @@ export function signToken(user, { remember = false } = {}) {
   );
 }
 
+/** True when the request comes from an allowed separate frontend (e.g. GitHub Pages). */
+export const isCrossSite = req => Boolean(req?.headers?.origin) && config.clientOrigins.includes(req.headers.origin);
+
 export function setSessionCookie(res, user, { remember = false } = {}) {
-  res.cookie(COOKIE, signToken(user, { remember }), {
+  const token = signToken(user, { remember });
+  const cross = isCrossSite(res.req);
+  // A separate frontend can't rely on cookies (browsers such as Brave and Safari
+  // block third-party cookies), so it also gets the token to send as a header.
+  if (cross) res.setHeader('X-Session-Token', token);
+  res.cookie(COOKIE, token, {
     httpOnly: true,
-    sameSite: 'lax',
-    secure: process.env.COOKIE_SECURE === 'true', // set when served over HTTPS
+    sameSite: cross ? 'none' : 'lax',
+    secure: cross || process.env.COOKIE_SECURE === 'true', // set when served over HTTPS
     path: '/',
     ...(remember ? { maxAge: REMEMBER_DAYS * 24 * 60 * 60 * 1000 } : {}),
   });
@@ -67,7 +75,8 @@ export function userFromToken(token) {
 
 /** Attach req.user when a valid session exists; never rejects. */
 export function loadUser(req, _res, next) {
-  req.user = userFromToken(req.cookies?.[COOKIE]);
+  const bearer = /^Bearer (.+)$/.exec(req.headers.authorization || '')?.[1];
+  req.user = userFromToken(req.cookies?.[COOKIE] || bearer);
   next();
 }
 

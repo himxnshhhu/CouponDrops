@@ -1,0 +1,61 @@
+# Publishes the frontend (client/) to GitHub Pages on every push to main.
+# To connect it to the backend, set a repository variable API_URL
+# (Settings > Secrets and variables > Actions > Variables), e.g. https://coupon-drops.onrender.com
+name: Deploy frontend to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+
+      # The server normally provides Chart.js and the Socket.IO client; Pages gets its own copies.
+      - name: Bundle browser libraries
+        run: |
+          npm ci --omit=dev --prefix server
+          mkdir -p client/vendor
+          cp server/node_modules/chart.js/dist/chart.umd.min.js client/vendor/
+          cp server/node_modules/socket.io/client-dist/socket.io.esm.min.js client/vendor/
+
+      - name: Point the site at the backend
+        env:
+          API_URL: ${{ vars.API_URL }}
+        run: |
+          sed -i "s|<meta name=\"cd-api\" content=\"\">|<meta name=\"cd-api\" content=\"${API_URL%/}\">|" client/index.html
+          grep 'name="cd-api"' client/index.html
+          touch client/.nojekyll
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: client
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

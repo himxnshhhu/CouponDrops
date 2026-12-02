@@ -19,11 +19,14 @@ if (!isSeeded()) {
 const app = createApp();
 const server = http.createServer(app);
 
-const io = new Server(server, { serveClient: true });
+const io = new Server(server, {
+  serveClient: true,
+  cors: config.clientOrigins.length ? { origin: config.clientOrigins, credentials: true } : undefined,
+});
 io.use((socket, next) => {
   const cookies = Object.fromEntries((socket.handshake.headers.cookie || '').split(';')
     .map(c => c.trim().split('=').map(decodeURIComponent)).filter(p => p[0]));
-  socket.data.user = userFromToken(cookies[COOKIE]);
+  socket.data.user = userFromToken(cookies[COOKIE] || socket.handshake.auth?.token);
   next();
 });
 io.on('connection', socket => {

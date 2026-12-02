@@ -44,6 +44,8 @@ export const config = Object.freeze({
   dbPath: isTest ? ':memory:' : (process.env.DB_PATH || path.join(SERVER_ROOT, 'data', 'coupondrops.db')),
   jwtSecret: ensureSecret('JWT_SECRET', 32),
   codeKey: toKey(ensureSecret('CODE_ENCRYPTION_KEY', 32)), // AES-256 key
+  // Other sites allowed to call the API (e.g. the GitHub Pages frontend), comma separated.
+  clientOrigins: (process.env.CLIENT_ORIGIN || '').split(',').map(s => s.trim().replace(/\/$/, '')).filter(Boolean),
   tokenTtlDays: 7,
   // Points economy
   signupBonus: 1000,
