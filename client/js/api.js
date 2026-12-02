@@ -33,7 +33,12 @@ const listeners = new Set();
 /** Called with (status) when the server says the session is gone (401). */
 export const onUnauthorized = fn => listeners.add(fn);
 
+// GitHub Pages without API_URL: there is no server to call, so say so plainly.
+const PAGES_ONLY = !isRemoteApi && location.hostname.endsWith('github.io');
+const PAGES_ONLY_MSG = 'This GitHub Pages copy is not connected to a backend yet, so accounts are unavailable here.';
+
 export async function api(method, path, body) {
+  if (PAGES_ONLY) throw new ApiError(0, PAGES_ONLY_MSG);
   let res;
   try {
     res = await fetch(apiUrl('/api' + path), {
@@ -43,10 +48,7 @@ export async function api(method, path, body) {
       body: body ? JSON.stringify(body) : undefined,
     });
   } catch {
-    const pagesOnly = !isRemoteApi && location.hostname.endsWith('github.io');
-    throw new ApiError(0, pagesOnly
-      ? 'This GitHub Pages copy is not connected to a backend yet, so accounts are unavailable here.'
-      : 'Cannot reach the Coupon Drops server. Is it running?');
+    throw new ApiError(0, 'Cannot reach the Coupon Drops server. Is it running?');
   }
   const newToken = res.headers.get('X-Session-Token');
   if (newToken) saveToken(newToken);
