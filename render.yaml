@@ -8,6 +8,10 @@ services:
     buildCommand: npm ci
     startCommand: npm start
     healthCheckPath: /api/health
+    # Only redeploy when the backend changes (README or frontend edits don't need it).
+    buildFilter:
+      paths:
+        - server/**
     envVars:
       - key: NODE_VERSION
         value: "24"
