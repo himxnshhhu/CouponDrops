@@ -79,6 +79,8 @@ export function createApp() {
   app.use('/api', apiLimiter);
   app.use('/api/auth/login', authLimiter);
   app.use('/api/auth/signup', authLimiter);
+  app.use('/api/auth/forgot', authLimiter);
+  app.use('/api/auth/reset', authLimiter);
   app.use('/api/auth', authRoutes);
   app.use('/api/coupons', catalogRoutes);
   app.use('/api/account', accountRoutes);
