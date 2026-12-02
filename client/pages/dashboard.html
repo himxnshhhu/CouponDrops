@@ -4,11 +4,11 @@
     <aside class="dash-sidebar">
       <div class="dash-sidebar-title">Overview</div>
       <nav class="dash-nav">
-        <a class="active" onclick="switchDashTab(this,'overview')"><span class="dn-icon">📊</span> Overview</a>
-        <a onclick="switchDashTab(this,'history')"><span class="dn-icon">📋</span> Purchase History</a>
-        <a onclick="switchDashTab(this,'analytics')"><span class="dn-icon">📈</span> Analytics</a>
-        <a onclick="switchDashTab(this,'trending')"><span class="dn-icon">🔥</span> Trending Coupons</a>
-        <a onclick="switchDashTab(this,'news')"><span class="dn-icon">📰</span> Coupon News</a>
+        <a class="active" onclick="switchDashTab(this,'overview')"><span class="dn-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg></span> Overview</a>
+        <a onclick="switchDashTab(this,'history')"><span class="dn-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-clipboard"/></svg></span> Purchase History</a>
+        <a onclick="switchDashTab(this,'analytics')"><span class="dn-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-trend"/></svg></span> Analytics</a>
+        <a onclick="switchDashTab(this,'trending')"><span class="dn-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-flame"/></svg></span> Trending Coupons</a>
+        <a onclick="switchDashTab(this,'news')"><span class="dn-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-news"/></svg></span> Coupon News</a>
       </nav>
       
     </aside>
@@ -20,10 +20,10 @@
           <p id="dash-period">Here's your savings summary for March 2026.</p>
         </div>
         <div class="dash-stats-row">
-          <div class="ds-card"><div class="ds-icon">💰</div><div class="ds-val" id="ds-saved">₹1,840</div><div class="ds-label">Total Saved</div><div class="ds-change up" id="ds-saved-change">↑ 18% vs last month</div></div>
-          <div class="ds-card"><div class="ds-icon">🎟</div><div class="ds-val" id="dash-coupon-count">0</div><div class="ds-label">Coupons Used</div><div class="ds-change up" id="ds-used-change">↑ 3 more</div></div>
-          <div class="ds-card"><div class="ds-icon">⭐</div><div class="ds-val" id="ds-points">2,460</div><div class="ds-label">Points Balance</div><div class="ds-change up" id="ds-points-change">↑ 340 earned</div></div>
-          <div class="ds-card"><div class="ds-icon">🔄</div><div class="ds-val" id="ds-swaps">4</div><div class="ds-label">Swaps Done</div><div class="ds-change up" id="ds-swaps-change">↑ 2 new</div></div>
+          <div class="ds-card"><div class="ds-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-coins"/></svg></div><div class="ds-val" id="ds-saved">₹1,840</div><div class="ds-label">Total Saved</div><div class="ds-change up" id="ds-saved-change">↑ 18% vs last month</div></div>
+          <div class="ds-card"><div class="ds-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ticket"/></svg></div><div class="ds-val" id="dash-coupon-count">0</div><div class="ds-label">Coupons Used</div><div class="ds-change up" id="ds-used-change">↑ 3 more</div></div>
+          <div class="ds-card"><div class="ds-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></div><div class="ds-val" id="ds-points">2,460</div><div class="ds-label">Points Balance</div><div class="ds-change up" id="ds-points-change">↑ 340 earned</div></div>
+          <div class="ds-card"><div class="ds-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-swap"/></svg></div><div class="ds-val" id="ds-swaps">4</div><div class="ds-label">Swaps Done</div><div class="ds-change up" id="ds-swaps-change">↑ 2 new</div></div>
         </div>
         <div class="dash-grid-2">
           <div class="dash-panel">
@@ -43,7 +43,7 @@
             <div id="cat-breakdown" style="display:flex;flex-direction:column;gap:10px"></div>
           </div>
           <div class="dash-panel">
-            <h3>🔥 Top Trending Right Now</h3>
+            <h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-flame"/></svg> Top Trending Right Now</h3>
             <div class="trending-list" id="dash-trending-mini"></div>
           </div>
         </div>
@@ -88,7 +88,7 @@
       <!-- Trending Tab -->
       <div id="dash-tab-trending" class="dash-tab" style="display:none">
         <div class="dash-greeting">
-          <h2>🔥 Trending Coupons</h2>
+          <h2><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-flame"/></svg> Trending Coupons</h2>
           <p>Most redeemed deals in the last 24 hours.</p>
         </div>
         <div class="dash-panel">
@@ -98,7 +98,7 @@
       <!-- News Tab -->
       <div id="dash-tab-news" class="dash-tab" style="display:none">
         <div class="dash-greeting">
-          <h2>📰 Coupon News & Alerts</h2>
+          <h2><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-news"/></svg> Coupon News & Alerts</h2>
           <p>Latest deals, expiring coupons, and platform updates.</p>
         </div>
         <div class="dash-grid-2">
@@ -107,7 +107,7 @@
             <div class="news-list" id="news-deals"></div>
           </div>
           <div class="dash-panel">
-            <h3>⚠️ Expiring Soon</h3>
+            <h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg> Expiring Soon</h3>
             <div class="news-list" id="news-expiring"></div>
           </div>
         </div>

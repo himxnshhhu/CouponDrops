@@ -1,7 +1,7 @@
 <!-- ===== NAV ===== -->
 <nav>
   <div class="logo" onclick="showPage('home')">
-    <div class="logo-icon">🎟</div>
+    <div class="logo-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ticket"/></svg></div>
     <span class="logo-text">Coupon<span>Drops</span></span>
   </div>
   <ul class="nav-links" id="main-nav-links">
@@ -23,25 +23,25 @@
     <div class="more-menu-wrap" id="more-menu-wrap">
       <button class="more-btn" onclick="toggleMoreMenu()" title="More options" aria-label="More options"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6" class="fill"/><circle cx="12" cy="12" r="1.6" class="fill"/><circle cx="19" cy="12" r="1.6" class="fill"/></svg></button>
       <div class="more-dropdown" id="more-dropdown">
-        <a class="dd-nav" onclick="showPage('shop')">🛒 Shop</a>
-        <a class="dd-nav" onclick="showPage('wallet')">👛 Wallet</a>
-        <a class="dd-nav" onclick="showPage('upload')">📤 Upload</a>
-        <a class="dd-nav" onclick="showPage('dashboard')">📊 Dashboard</a>
-        <a class="dd-auth" data-auth="out" onclick="showPage('login')">🔑 Log In</a>
-        <a class="dd-auth" data-auth="out" onclick="showPage('signup')">✨ Sign Up</a>
+        <a class="dd-nav" onclick="showPage('shop')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bag"/></svg> Shop</a>
+        <a class="dd-nav" onclick="showPage('wallet')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-wallet"/></svg> Wallet</a>
+        <a class="dd-nav" onclick="showPage('upload')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-upload"/></svg> Upload</a>
+        <a class="dd-nav" onclick="showPage('dashboard')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg> Dashboard</a>
+        <a class="dd-auth" data-auth="out" onclick="showPage('login')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-key"/></svg> Log In</a>
+        <a class="dd-auth" data-auth="out" onclick="showPage('signup')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-sparkle"/></svg> Sign Up</a>
         <div class="dd-divider dd-auth" data-auth="out"></div>
-        <a onclick="showPage('kyc')">🔐 KYC Verification</a>
-        <a onclick="showPage('report')">🚩 Report Issue</a>
-        <a onclick="showPage('about')">ℹ️ About Us</a>
+        <a onclick="showPage('kyc')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg> KYC Verification</a>
+        <a onclick="showPage('report')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-flag"/></svg> Report Issue</a>
+        <a onclick="showPage('about')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg> About Us</a>
         <div class="dd-divider"></div>
-        <a onclick="showPage('privacy')">🛡️ Privacy Policy</a>
-        <a onclick="showPage('terms')">📋 Terms of Use</a>
+        <a onclick="showPage('privacy')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg> Privacy Policy</a>
+        <a onclick="showPage('terms')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-clipboard"/></svg> Terms of Use</a>
         <div class="dd-divider"></div>
-        <a onclick="toggleTheme()" id="theme-toggle-item">🌙 Dark mode</a>
-        <a onclick="openPalette()">⌨️ Quick search <kbd class="dd-kbd">Ctrl K</kbd></a>
-        <a onclick="showPage('admin')">⚙️ Admin Settings</a>
-        <a data-auth="admin" hidden onclick="showPage('console')">🛠️ Admin Console</a>
-        <a data-auth="in" hidden onclick="logout()">🚪 Log Out</a>
+        <a onclick="toggleTheme()" id="theme-toggle-item"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg> Dark mode</a>
+        <a onclick="openPalette()"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-search"/></svg> Quick search <kbd class="dd-kbd">Ctrl K</kbd></a>
+        <a onclick="showPage('admin')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-sliders"/></svg> Admin Settings</a>
+        <a data-auth="admin" hidden onclick="showPage('console')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg> Admin Console</a>
+        <a data-auth="in" hidden onclick="logout()"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-logout"/></svg> Log Out</a>
       </div>
     </div>
     <button class="btn btn-outline btn-sm" data-auth="out" onclick="showPage('login')">Log In</button>

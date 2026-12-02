@@ -14,4 +14,6 @@
 @import url('responsive.css');
 @import url('features.css');   /* v2: chat, palette, notifications, console… */
 @import url('polish.css');     /* v2.1: typography, sidebars, motion */
-@import url('dark.css');       /* v2: dark theme (must stay last) */
+@import url('icons.css');      /* minimal line icons */
+@import url('dark.css');       /* v2: dark theme */
+@import url('gloss.css');      /* glossy finish (must stay last) */

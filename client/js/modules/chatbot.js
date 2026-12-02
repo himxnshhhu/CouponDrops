@@ -90,7 +90,7 @@ export function resetChat() {
 }
 
 export function sendChatSuggestion(btn) {
-  byId('chat-input').value = btn.textContent.replace(/^\S+\s/, '');
+  byId('chat-input').value = btn.textContent.trim();
   sendChat();
 }
 

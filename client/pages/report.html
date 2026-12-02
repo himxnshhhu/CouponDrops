@@ -8,12 +8,12 @@
       <div class="card" style="margin-bottom:20px">
         <div style="font-weight:600;font-size:15px;color:var(--dark);margin-bottom:14px">What are you reporting?</div>
         <div class="report-types">
-          <div class="report-type" onclick="selectReportType(this)"><span class="rt-icon">❌</span><div><div class="rt-title">Invalid Coupon</div><div class="rt-desc">Code doesn't work or returns an error</div></div></div>
-          <div class="report-type" onclick="selectReportType(this)"><span class="rt-icon">⏰</span><div><div class="rt-title">Expired Code</div><div class="rt-desc">Coupon has already expired</div></div></div>
-          <div class="report-type" onclick="selectReportType(this)"><span class="rt-icon">🚨</span><div><div class="rt-title">Fake / Fraudulent</div><div class="rt-desc">Coupon appears to be fraudulent or misleading</div></div></div>
-          <div class="report-type" onclick="selectReportType(this)"><span class="rt-icon">📋</span><div><div class="rt-title">Duplicate</div><div class="rt-desc">Same coupon already listed elsewhere</div></div></div>
-          <div class="report-type" onclick="selectReportType(this)"><span class="rt-icon">👤</span><div><div class="rt-title">User Misconduct</div><div class="rt-desc">Report abusive or suspicious user behaviour</div></div></div>
-          <div class="report-type" onclick="selectReportType(this)"><span class="rt-icon">💬</span><div><div class="rt-title">Other Issue</div><div class="rt-desc">Something else that needs attention</div></div></div>
+          <div class="report-type" onclick="selectReportType(this)"><span class="rt-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-x-circle"/></svg></span><div><div class="rt-title">Invalid Coupon</div><div class="rt-desc">Code doesn't work or returns an error</div></div></div>
+          <div class="report-type" onclick="selectReportType(this)"><span class="rt-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg></span><div><div class="rt-title">Expired Code</div><div class="rt-desc">Coupon has already expired</div></div></div>
+          <div class="report-type" onclick="selectReportType(this)"><span class="rt-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg></span><div><div class="rt-title">Fake / Fraudulent</div><div class="rt-desc">Coupon appears to be fraudulent or misleading</div></div></div>
+          <div class="report-type" onclick="selectReportType(this)"><span class="rt-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-clipboard"/></svg></span><div><div class="rt-title">Duplicate</div><div class="rt-desc">Same coupon already listed elsewhere</div></div></div>
+          <div class="report-type" onclick="selectReportType(this)"><span class="rt-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-user"/></svg></span><div><div class="rt-title">User Misconduct</div><div class="rt-desc">Report abusive or suspicious user behaviour</div></div></div>
+          <div class="report-type" onclick="selectReportType(this)"><span class="rt-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-message"/></svg></span><div><div class="rt-title">Other Issue</div><div class="rt-desc">Something else that needs attention</div></div></div>
         </div>
       </div>
       <div class="card">
@@ -22,12 +22,12 @@
         <div class="form-group"><label class="form-label">Brand / Platform</label><input data-field="brand" class="form-input" type="text" placeholder="e.g. Swiggy, Amazon"></div>
         <div class="form-group"><label class="form-label">Describe the issue <span class="req">*</span></label><textarea data-field="description" class="form-textarea" placeholder="Provide as much detail as possible."></textarea></div>
         <div class="form-group"><label class="form-label">Your Email (for follow-up)</label><input data-field="email" class="form-input" type="email" placeholder="yourname@email.com"></div>
-        <div style="background:var(--danger-light);border:1px solid #feb2b2;border-radius:10px;padding:12px 16px;margin-bottom:20px;font-size:13px;color:var(--danger)">⚠️ False reports may result in account penalties.</div>
+        <div style="background:var(--danger-light);border:1px solid #feb2b2;border-radius:10px;padding:12px 16px;margin-bottom:20px;font-size:13px;color:var(--danger)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg> False reports may result in account penalties.</div>
         <button class="btn btn-danger btn-full" style="font-size:15px;padding:13px" onclick="submitReport(this)">Submit Report →</button>
       </div>
     </div>
     <div id="report-success-wrap" style="display:none;text-align:center;padding:20px 0">
-      <div style="width:80px;height:80px;background:var(--danger-light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 20px">🚩</div>
+      <div style="width:80px;height:80px;background:var(--danger-light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 20px"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-flag"/></svg></div>
       <h2 style="font-family:var(--font-display);font-size:24px;font-weight:800;color:var(--dark);margin-bottom:10px">Report Submitted</h2>
       <p style="color:var(--muted);font-size:15px;line-height:1.7;font-weight:300;max-width:380px;margin:0 auto 28px">Thank you. Our team will review within 24 hours.</p>
       <div style="background:var(--danger-light);border:1px solid #fed7d7;border-radius:14px;padding:18px 20px;margin-bottom:24px;text-align:left">

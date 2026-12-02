@@ -1,27 +1,27 @@
 <!-- ===== DROPBOT CHAT WIDGET ===== -->
 <button class="chat-fab" id="chat-fab" onclick="toggleChat()" aria-label="Open DropBot assistant" aria-expanded="false" aria-controls="chat-panel">
-  <span class="chat-fab-icon">🤖</span><span class="chat-fab-label">Ask DropBot</span>
+  <span class="chat-fab-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bot"/></svg></span><span class="chat-fab-label">Ask DropBot</span>
 </button>
 <section class="chat-panel" id="chat-panel" role="dialog" aria-label="DropBot assistant" aria-hidden="true">
   <header class="chat-head">
-    <div class="chat-avatar">🤖</div>
+    <div class="chat-avatar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bot"/></svg></div>
     <div style="flex:1;min-width:0">
       <div class="chat-title">DropBot</div>
       <div class="chat-sub"><span class="live-dot" id="chat-mode-dot"></span> <span id="chat-mode">Your coupon assistant</span></div>
     </div>
-    <button class="chat-icon-btn" onclick="clearChat()" title="Clear conversation" aria-label="Clear conversation">🗑</button>
-    <button class="chat-icon-btn" onclick="toggleChat()" title="Close" aria-label="Close">✕</button>
+    <button class="chat-icon-btn" onclick="clearChat()" title="Clear conversation" aria-label="Clear conversation"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg></button>
+    <button class="chat-icon-btn" onclick="toggleChat()" title="Close" aria-label="Close"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
   </header>
   <div class="chat-log" id="chat-log" aria-live="polite"></div>
   <div class="chat-chips" id="chat-chips">
-    <button onclick="sendChatSuggestion(this)">💰 How many points do I have?</button>
-    <button onclick="sendChatSuggestion(this)">🍕 Food deals under 100 pts</button>
-    <button onclick="sendChatSuggestion(this)">✨ Recommend something for me</button>
-    <button onclick="sendChatSuggestion(this)">🔄 What can I swap?</button>
-    <button onclick="sendChatSuggestion(this)">🏦 How do withdrawals work?</button>
+    <button onclick="sendChatSuggestion(this)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-coins"/></svg> How many points do I have?</button>
+    <button onclick="sendChatSuggestion(this)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-food"/></svg> Food deals under 100 pts</button>
+    <button onclick="sendChatSuggestion(this)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-sparkle"/></svg> Recommend something for me</button>
+    <button onclick="sendChatSuggestion(this)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-swap"/></svg> What can I swap?</button>
+    <button onclick="sendChatSuggestion(this)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bank"/></svg> How do withdrawals work?</button>
   </div>
   <form class="chat-form" onsubmit="event.preventDefault();sendChat()">
     <input class="chat-input" id="chat-input" type="text" maxlength="1000" placeholder="Ask about coupons, points, swaps…" autocomplete="off" aria-label="Message DropBot">
-    <button class="chat-send" type="submit" aria-label="Send">➤</button>
+    <button class="chat-send" type="submit" aria-label="Send"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-send"/></svg></button>
   </form>
 </section>

@@ -10,8 +10,9 @@ import { openModal, closeModal } from './modal.js';
 import { refreshUser } from '../session.js';
 import { emptyState } from '../components/templates.js';
 import { animateNumber } from './motion.js';
+import { ico, catIcon } from '../utils/icons.js';
 
-const EMPTY_WALLET = emptyState('👛', 'Your wallet is empty', 'Purchase coupons from the shop to see them here.',
+const EMPTY_WALLET = emptyState(ico('wallet'), 'Your wallet is empty', 'Purchase coupons from the shop to see them here.',
   `<button class="btn btn-primary" onclick="showPage('shop')">Browse Coupons →</button>`);
 
 const STATUS_BADGE = {
@@ -62,14 +63,14 @@ export async function renderWallet() {
       </div>
       <div class="wc-code-revealed">
         <div class="wc-code-text">${esc(c.code)}</div>
-        <button class="wc-copy-btn" onclick="copyCode('${esc(c.code)}',this)">📋 Copy code</button>
+        <button class="wc-copy-btn" onclick="copyCode('${esc(c.code)}',this)">${ico('copy')} Copy code</button>
       </div>
       <div class="wc-footer"><span>Expires: ${esc(c.exp)}</span><span>${c.pts} pts value</span></div>
       <div class="wc-actions">
-        ${c.status === 'active' ? `<button class="wc-chip" onclick="markUsed(${c.itemId},this)">✓ Mark as used</button>` : ''}
+        ${c.status === 'active' ? `<button class="wc-chip" onclick="markUsed(${c.itemId},this)">${ico('check')} Mark as used</button>` : ''}
         <span class="wc-vote-label">Did it work?</span>
-        <button class="wc-chip${c.myVote === true ? ' is-on' : ''}" onclick="voteCoupon(${c.couponId},true,this)" aria-label="It worked">👍</button>
-        <button class="wc-chip${c.myVote === false ? ' is-on is-bad' : ''}" onclick="voteCoupon(${c.couponId},false,this)" aria-label="It didn't work">👎</button>
+        <button class="wc-chip${c.myVote === true ? ' is-on' : ''}" onclick="voteCoupon(${c.couponId},true,this)" aria-label="It worked">${ico('thumbs-up')}</button>
+        <button class="wc-chip${c.myVote === false ? ' is-on is-bad' : ''}" onclick="voteCoupon(${c.couponId},false,this)" aria-label="It didn't work">${ico('thumbs-down')}</button>
       </div>
     </div>`).join('')}
   </div>`;
@@ -78,8 +79,8 @@ export async function renderWallet() {
 export async function copyCode(code, btn) {
   const ok = await copyText(code);
   if (btn) {
-    btn.textContent = ok ? '✅ Copied!' : '📋 Copy code';
-    setTimeout(() => { btn.textContent = '📋 Copy code'; }, 2000);
+    btn.innerHTML = ok ? `${ico('check')} Copied!` : `${ico('copy')} Copy code`;
+    setTimeout(() => { btn.innerHTML = `${ico('copy')} Copy code`; }, 2000);
   }
   if (ok) showToast('Code copied: ' + code, 'success');
   else showToast('Could not copy automatically. Please copy ' + code + ' manually.', 'error');

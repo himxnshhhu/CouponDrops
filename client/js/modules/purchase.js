@@ -15,6 +15,7 @@ import { loadWallet } from './wallet.js';
 import { loadCart } from './cart.js';
 import { mountScratchCard } from './scratch.js';
 import { celebrate } from './motion.js';
+import { ico, catIcon } from '../utils/icons.js';
 
 function purchaseTemplate(c, owned) {
   const balance = state.user ? formatPts(state.user.points) : 'Log in to see';
@@ -34,13 +35,13 @@ function purchaseTemplate(c, owned) {
           <div class="pcc-meta-item"><label>Expires</label><span>${esc(c.exp)}</span></div>
           <div class="pcc-meta-item"><label>Points required</label><span>${c.cost} pts</span></div>
           <div class="pcc-meta-item"><label>You earn back</label><span>+${Math.floor(c.pts * 0.1)} pts</span></div>
-          ${c.successRate !== null ? `<div class="pcc-meta-item"><label>Community</label><span>✔ ${c.successRate}% worked (${c.votes})</span></div>` : ''}
+          ${c.successRate !== null ? `<div class="pcc-meta-item"><label>Community</label><span>${ico('check')} ${c.successRate}% worked (${c.votes})</span></div>` : ''}
           <div class="pcc-meta-item"><label>Redeemed</label><span>${c.purchases} times</span></div>
         </div>
         <div style="margin-top:18px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.1);font-size:13px;color:rgba(255,255,255,0.45)">${esc(c.desc)}</div>
       </div>
       <div style="margin-top:14px;display:flex;gap:10px">
-        <button class="btn btn-outline btn-full" onclick="addToCart(${c.id})">🛒 Add to Cart</button>
+        <button class="btn btn-outline btn-full" onclick="addToCart(${c.id})">${ico('cart')} Add to Cart</button>
         <button class="btn" style="border:1.5px solid var(--danger);color:var(--danger);background:transparent;border-radius:10px;padding:9px 14px;cursor:pointer;font-family:var(--font-body)" onclick="showPage('report')" title="Report this coupon" aria-label="Report this coupon">🚩</button>
       </div>
     </div>
@@ -53,8 +54,8 @@ function purchaseTemplate(c, owned) {
       </div>
       <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:10px">Payment method</div>
       <div class="payment-opts">
-        <div class="pay-opt selected" onclick="selectPay(this,'points')">⭐ Points (${c.cost} pts)</div>
-        <div class="pay-opt" onclick="selectPay(this,'upi')">💳 UPI / Card</div>
+        <div class="pay-opt selected" onclick="selectPay(this,'points')">${ico('star')} Points (${c.cost} pts)</div>
+        <div class="pay-opt" onclick="selectPay(this,'upi')">${ico('card')} UPI / Card</div>
       </div>
       <div class="form-group" id="upi-field" style="display:none">
         <label class="form-label">UPI ID</label>
@@ -67,7 +68,7 @@ function purchaseTemplate(c, owned) {
         <div style="display:flex;justify-content:space-between;font-size:15px;font-weight:700;color:var(--dark);border-top:1px solid var(--border);padding-top:10px;margin-top:4px"><span>Total</span><span style="color:var(--green)" id="purchase-total">${c.cost} pts</span></div>
       </div>
       <button class="btn btn-primary btn-full" style="font-size:15px;padding:13px;margin-bottom:12px" id="purchase-btn" onclick="completePurchase(this)"${owned ? ' disabled' : ''}>${owned ? 'Already in your wallet' : 'Purchase &amp; Reveal Code →'}</button>
-      <div style="font-size:12px;color:var(--muted);text-align:center">🔐 Secure transaction · Code revealed instantly</div>
+      <div style="font-size:12px;color:var(--muted);text-align:center">${ico('lock')} Secure transaction · Code revealed instantly</div>
     </div>
   `;
 }
@@ -122,7 +123,7 @@ export async function completePurchase(btn) {
       const r = await POST('/purchases', body);
       const code = byId('reveal-code');
       code.textContent = r.code;
-      byId('reveal-hint').textContent = 'Scratch to reveal your code ✨';
+      byId('reveal-hint').textContent = 'Scratch to reveal your code';
       mountScratchCard(byId('pcc-code-box'), () => {
         code.classList.add('revealed');
         const r = code.getBoundingClientRect();
@@ -134,7 +135,7 @@ export async function completePurchase(btn) {
       byId('purchase-balance').textContent = formatPts(r.balance);
       setTimeout(() => {
         const b = byId('purchase-btn');
-        if (b) { b.disabled = true; b.textContent = 'Added to your wallet ✓'; }
+        if (b) { b.disabled = true; b.innerHTML = `${ico('check')} Added to your wallet`; }
       });
     } catch (err) {
       showToast(err.message, 'error');

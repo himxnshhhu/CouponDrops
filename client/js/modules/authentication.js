@@ -12,6 +12,7 @@ import { byId, markInvalid, readFields, validateFields, withBusy } from '../util
 import { showToast } from '../utils/toast.js';
 import { afterLogin, setUser } from '../session.js';
 import { celebrate } from './motion.js';
+import { ico, catIcon } from '../utils/icons.js';
 
 let twoFactorToken = null;
 
@@ -106,7 +107,7 @@ export function togglePw(id, btn) {
   const isText = input.type === 'text';
   input.type = isText ? 'password' : 'text';
   if (btn) {
-    btn.textContent = isText ? '👁' : '🙈';
+    btn.innerHTML = ico(isText ? 'eye' : 'eye-off');
     btn.setAttribute('aria-label', isText ? 'Show password' : 'Hide password');
   }
 }

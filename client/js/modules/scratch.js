@@ -30,7 +30,7 @@ export function mountScratchCard(box, onReveal) {
   ctx.fillStyle = '#5a3d00';
   ctx.font = "600 14px 'Poppins', sans-serif";
   ctx.textAlign = 'center';
-  ctx.fillText('✨ Scratch here to reveal ✨', rect.width / 2, rect.height / 2 + 5);
+  ctx.fillText('Scratch here to reveal', rect.width / 2, rect.height / 2 + 5);
 
   const skip = document.createElement('button');
   skip.className = 'scratch-skip';

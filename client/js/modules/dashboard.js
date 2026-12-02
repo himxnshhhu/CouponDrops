@@ -6,6 +6,7 @@ import { GET } from '../api.js';
 import { byId, esc, formatInr, qsa } from '../utils/helpers.js';
 import { newsItem } from '../components/templates.js';
 import { animateNumber } from './motion.js';
+import { ico, catIcon } from '../utils/icons.js';
 
 let data = null;
 const charts = {};
@@ -165,9 +166,9 @@ const trendRow = (c, i, full) => `
       <div class="trend-rank">#${i + 1}</div>
       <div class="trend-info"><div class="trend-name">${esc(c.brand)}</div><div class="trend-sub">${esc(c.disc)} · ${esc(c.cat)}${full ? ` · Expires ${esc(c.exp)}` : ''}</div></div>
       ${full ? `<div style="text-align:right">
-        <span class="trend-badge badge-green">🔥 ${c.redeemed7d} redeemed this week</span>
-        <div style="font-size:11px;color:var(--muted);margin-top:4px">${c.cost} pts${c.successRate !== null ? ` · ✔ ${c.successRate}%` : ''}</div>
-      </div>` : '<span class="trend-badge badge-green">🔥 Hot</span>'}
+        <span class="trend-badge badge-green">${ico('flame')} ${c.redeemed7d} redeemed this week</span>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px">${c.cost} pts${c.successRate !== null ? ` · ${ico('check')} ${c.successRate}%` : ''}</div>
+      </div>` : `<span class="trend-badge badge-green">${ico('flame')} Hot</span>`}
     </div>`;
 
 export function renderTrendingMini() {
@@ -219,7 +220,7 @@ export function renderNews() {
   if (expiring) {
     expiring.innerHTML = data.expiring.map(c => `
     <div class="news-item">
-      <span class="news-tag badge badge-danger">⚠️ Expiring</span>
+      <span class="news-tag badge badge-danger">${ico('alert')} Expiring</span>
       <div class="news-title" onclick="openPurchase(${c.id})">${esc(c.brand)} · ${esc(c.disc)}</div>
       <div class="news-meta">Expires: ${esc(c.exp)} · ${c.cost} pts</div>
     </div>`).join('');

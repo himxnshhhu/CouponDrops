@@ -8,6 +8,7 @@ import { state } from '../state.js';
 import { byId } from '../utils/helpers.js';
 import { loadJSON, saveJSON } from '../utils/storage.js';
 import { refreshChartColors } from './dashboard.js';
+import { ico, catIcon } from '../utils/icons.js';
 
 export const currentTheme = () => document.documentElement.dataset.theme || 'light';
 
@@ -25,7 +26,7 @@ export function applyTheme(theme, { persist = true } = {}) {
   root.dataset.theme = theme;
   saveJSON('theme', theme);
   const item = byId('theme-toggle-item');
-  if (item) item.textContent = theme === 'dark' ? '☀️ Light mode' : '🌙 Dark mode';
+  if (item) item.innerHTML = theme === 'dark' ? `${ico('sun')} Light mode` : `${ico('moon')} Dark mode`;
   const toggle = byId('pref-dark');
   if (toggle) toggle.checked = theme === 'dark';
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0c130f' : '#1a7a4a');

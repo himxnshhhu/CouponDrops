@@ -6,11 +6,12 @@ import { GET, POST } from '../api.js';
 import { state } from '../state.js';
 import { byId, esc, timeAgo } from '../utils/helpers.js';
 import { showToast } from '../utils/toast.js';
+import { ico, catIcon } from '../utils/icons.js';
 
 let items = [];
 let unread = 0;
 
-const ICON = { reward: '🎁', warning: '⚠️', info: '🔔' };
+const ICON = { reward: 'gift', warning: 'alert', info: 'bell' };
 
 function render() {
   const badge = byId('notif-count');
@@ -22,7 +23,7 @@ function render() {
   if (!list) return;
   list.innerHTML = items.length ? items.map(n => `
     <div class="notif-item${n.read ? '' : ' is-unread'}"${n.page ? ` onclick="showPage('${esc(n.page)}');closeNotifications()"` : ''}>
-      <div class="notif-icon">${ICON[n.type] || (n.type.startsWith('expiring') ? '⏰' : '🔔')}</div>
+      <div class="notif-icon">${ico(ICON[n.type] || (n.type.startsWith('expiring') ? 'clock' : 'bell'))}</div>
       <div style="flex:1;min-width:0">
         <div class="notif-title">${esc(n.title)}</div>
         <div class="notif-body">${esc(n.body)}</div>

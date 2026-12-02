@@ -12,6 +12,7 @@ import { state } from '../state.js';
 import { byId, qsa, markInvalid, readFields, validateFields, withBusy } from '../utils/helpers.js';
 import { showToast } from '../utils/toast.js';
 import { refreshUser } from '../session.js';
+import { ico, catIcon } from '../utils/icons.js';
 
 const STEPS = 4;
 /** side ('front' | 'back' | 'selfie') → data URL */
@@ -113,7 +114,7 @@ export async function pickKycFile(box) {
   if (file.size > MAX_BYTES) { showToast('Files must be 5 MB or smaller.', 'error'); return; }
   files[box.dataset.side] = await readAsDataUrl(file);
   box.classList.add('is-done');
-  box.querySelector('.upload-icon').textContent = '✅';
+  box.querySelector('.upload-icon').innerHTML = ico('check-circle');
   box.querySelector('.upload-title').textContent = file.name;
   box.querySelector('.upload-sub').textContent = `${(file.size / 1024).toFixed(0)} KB · tap to change`;
   showToast('File attached!', 'success');
@@ -149,7 +150,7 @@ export async function startSelfieCamera(btn) {
       await video.play();
       video.hidden = false;
       byId('selfie-placeholder').hidden = true;
-      byId('selfie-continue').textContent = '📷 Capture & Continue';
+      byId('selfie-continue').innerHTML = `${ico('camera')} Capture &amp; Continue`;
     } catch {
       showToast('Camera permission was blocked. You can upload a photo instead.', 'error');
     }
@@ -168,7 +169,7 @@ export function retakeSelfie() {
   byId('selfie-img').hidden = true;
   byId('selfie-actions').hidden = true;
   byId('selfie-placeholder').hidden = false;
-  byId('selfie-continue').textContent = '📷 Capture & Continue';
+  byId('selfie-continue').innerHTML = `${ico('camera')} Capture &amp; Continue`;
 }
 
 /** Capture a frame if the camera is live, then go to the bank step. */

@@ -5,12 +5,13 @@
  * Text from the server is escaped with esc() before it is inserted.
  */
 import { esc } from '../utils/helpers.js';
+import { ico, catIcon } from '../utils/icons.js';
 
 /** Shop coupon card (code hidden until purchase). */
 export const couponCard = c => `
     <div class="coupon-card" onclick="openPurchase(${c.id})" tabindex="0" onkeydown="if(event.key==='Enter')openPurchase(${c.id})">
       <div class="cc-header">
-        <div class="cc-brand"><div class="cc-icon">${esc(c.icon)}</div><div><div class="cc-name">${esc(c.brand)}</div><div class="cc-cat">${esc(c.cat)}${c.uploader ? ` · by ${esc(c.uploader)}` : ''}</div></div></div>
+        <div class="cc-brand"><div class="cc-icon">${catIcon(c.cat)}</div><div><div class="cc-name">${esc(c.brand)}</div><div class="cc-cat">${esc(c.cat)}${c.uploader ? ` · by ${esc(c.uploader)}` : ''}</div></div></div>
         <span class="badge badge-green">${esc(c.disc)}</span>
       </div>
       <div class="cc-code-box">
@@ -19,7 +20,7 @@ export const couponCard = c => `
       </div>
       <div class="cc-footer">
         <span>Expires: ${esc(c.exp)}</span>
-        ${c.successRate !== null && c.successRate !== undefined ? `<span class="cc-rate" title="${c.votes} community votes">✔ ${c.successRate}% worked</span>` : ''}
+        ${c.successRate !== null && c.successRate !== undefined ? `<span class="cc-rate" title="${c.votes} community votes">${ico('check')} ${c.successRate}% worked</span>` : ''}
         <span class="cc-pts">${c.cost} pts</span>
       </div>
     </div>
@@ -36,7 +37,7 @@ export const skeletonCards = (n = 6) => Array.from({ length: n }, () => `
 /** Compact recommendation card. */
 export const recoCard = c => `
     <div class="reco-card" onclick="openPurchase(${c.id})">
-      <div class="cc-icon">${esc(c.icon)}</div>
+      <div class="cc-icon">${catIcon(c.cat)}</div>
       <div class="reco-text"><div class="reco-brand">${esc(c.brand)}</div><div class="reco-disc">${esc(c.disc)}</div><div class="reco-why">${esc(c.reason)}</div></div>
       <span class="cc-pts">${c.cost} pts</span>
     </div>`;

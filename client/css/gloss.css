@@ -1,0 +1,120 @@
+/* ==========================================================================
+   Gloss layer (loads last). A light, glassy finish on top of the published
+   design: soft top highlights, glass navigation, glossy buttons and icon
+   tiles, gradient icon strokes, and a shine that sweeps across coupon cards.
+   Only backgrounds and shadows are touched, so layout and motion are unchanged.
+   ========================================================================== */
+:root{
+  --gloss-hi:rgba(255,255,255,.95);       /* top edge highlight */
+  --gloss-sheen:rgba(255,255,255,.75);    /* upper-half sheen */
+  --surface-top:#ffffff;
+  --surface-bottom:#f5faf7;
+  --surface-shadow:0 1px 2px rgba(17,26,20,.05),0 12px 32px -14px rgba(17,26,20,.18);
+}
+html[data-theme="dark"]{
+  --gloss-hi:rgba(255,255,255,.07);
+  --gloss-sheen:rgba(255,255,255,.04);
+  --surface-top:#17241c;
+  --surface-bottom:#111b15;
+  --surface-shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px -14px rgba(0,0,0,.6);
+}
+
+/* ---------- Surfaces: cards and panels ---------- */
+.coupon-card:not(.skeleton-card),.reco-card,.wallet-coupon,
+.step-card,.dash-panel,.ds-card,.wallet-stat,.cart-summary,.cart-item,.auth-card,.kyc-card,
+.purchase-form-card,.val-card,.team-card,.settings-section,.upload-box,.legal-page{
+  background-color:var(--surface-bottom);
+  background-image:linear-gradient(180deg,var(--surface-top) 0%,var(--surface-bottom) 100%);
+  box-shadow:inset 0 1px 0 var(--gloss-hi),var(--surface-shadow);
+}
+
+/* Shine that sweeps across coupon cards on hover */
+.coupon-card:not(.skeleton-card),.reco-card,.wallet-coupon{
+  background-image:
+    linear-gradient(110deg,transparent 38%,var(--gloss-sheen) 50%,transparent 62%),
+    linear-gradient(180deg,var(--surface-top) 0%,var(--surface-bottom) 100%);
+  background-size:260% 100%,100% 100%;
+  background-repeat:no-repeat;
+  background-position:100% 0,0 0;
+}
+@media (hover:hover){
+  .coupon-card:not(.skeleton-card):hover,.reco-card:hover,.wallet-coupon:hover{animation:shine .9s cubic-bezier(.22,1,.36,1)}
+}
+@keyframes shine{from{background-position:100% 0,0 0}to{background-position:0 0,0 0}}
+.coupon-card:not(.skeleton-card):hover,.reco-card:hover{box-shadow:inset 0 1px 0 var(--gloss-hi),0 2px 4px rgba(17,26,20,.05),0 20px 40px -16px rgba(26,122,74,.28)}
+
+/* The dashed code box reads as a glass slot */
+.cc-code-box{background-image:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,0));box-shadow:inset 0 1px 2px rgba(17,26,20,.05)}
+html[data-theme="dark"] .cc-code-box{background-image:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0))}
+
+/* ---------- Glass navigation ---------- */
+body > nav{background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 -1px 0 rgba(255,255,255,.7)}
+html[data-theme="dark"] body > nav{background:rgba(12,19,15,.72);box-shadow:inset 0 -1px 0 rgba(255,255,255,.04)}
+.bottom-nav{background:rgba(255,255,255,.75) !important;backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 -8px 24px -12px rgba(17,26,20,.18)}
+html[data-theme="dark"] .bottom-nav{background:rgba(12,19,15,.78) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.more-dropdown,.notif-panel,.palette-box{background-image:linear-gradient(180deg,var(--surface-top),var(--surface-bottom));box-shadow:inset 0 1px 0 var(--gloss-hi),0 24px 60px -20px rgba(17,26,20,.35)}
+
+/* Navbar icon buttons: little glossy keys */
+.nav-right .cart-btn,.nav-right .more-btn{
+  background-image:linear-gradient(180deg,#ffffff 0%,#eef7f2 100%);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(26,122,74,.08),0 2px 6px -2px rgba(17,26,20,.15)}
+html[data-theme="dark"] .nav-right .cart-btn,html[data-theme="dark"] .nav-right .more-btn{
+  background-image:linear-gradient(180deg,#1a2820 0%,#121c16 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 2px 6px -2px rgba(0,0,0,.5)}
+.nav-right .cart-count{background-image:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 60%)}
+
+/* ---------- Glossy buttons ---------- */
+.btn-primary{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.24) 0%,rgba(255,255,255,.06) 48%,rgba(255,255,255,0) 52%),linear-gradient(180deg,#26965e 0%,#17703f 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.15),0 8px 18px -8px rgba(26,122,74,.6)}
+.btn-primary:hover{background-image:linear-gradient(180deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.08) 48%,rgba(255,255,255,0) 52%),linear-gradient(180deg,#2ca86b 0%,#1a7a4a 100%)}
+.btn-gold{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.35) 0%,rgba(255,255,255,.08) 48%,rgba(255,255,255,0) 52%),linear-gradient(180deg,#ffbb45 0%,#e8940f 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.12),0 8px 18px -8px rgba(232,148,15,.6)}
+.btn-outline{background-color:rgba(255,255,255,.55);background-image:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.35));box-shadow:inset 0 1px 0 #fff,0 2px 8px -4px rgba(17,26,20,.15)}
+html[data-theme="dark"] .btn-outline{background-color:rgba(255,255,255,.03);background-image:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0));box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.filter-btn{background-image:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.4));box-shadow:inset 0 1px 0 #fff}
+.filter-btn.active{background-image:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 14px -6px rgba(26,122,74,.55)}
+html[data-theme="dark"] .filter-btn:not(.active){background-image:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0));box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.chat-fab{background-image:linear-gradient(180deg,rgba(255,255,255,.25) 0%,rgba(255,255,255,.05) 48%,rgba(255,255,255,0) 52%),linear-gradient(180deg,#26965e,#17703f) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 28px -10px rgba(26,122,74,.7) !important}
+
+/* Small pills get a glassy top */
+.badge,.cc-pts,.cart-count{background-image:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 70%)}
+html[data-theme="dark"] .badge,html[data-theme="dark"] .cc-pts{background-image:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 70%)}
+
+/* ---------- Glossy icon tiles + gradient icons ---------- */
+.step-icon,.cc-icon,.trust-icon,.team-avatar{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.5) 46%,rgba(255,255,255,0) 54%),linear-gradient(160deg,#f1fbf5 0%,#d4eedf 100%);
+  border:1px solid rgba(26,122,74,.14);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -3px 6px rgba(26,122,74,.08),0 6px 14px -8px rgba(26,122,74,.45)}
+html[data-theme="dark"] .step-icon,html[data-theme="dark"] .cc-icon,html[data-theme="dark"] .trust-icon,html[data-theme="dark"] .team-avatar{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.03) 46%,rgba(255,255,255,0) 54%),linear-gradient(160deg,#1b3326 0%,#10201a 100%);
+  border-color:rgba(53,184,122,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 14px -8px rgba(0,0,0,.6)}
+
+/* Icons inside tiles and stat cards use a glossy green gradient stroke */
+.step-icon .ico,.cc-icon .ico,.trust-icon .ico,.team-avatar .ico,.ds-icon .ico,.ws-icon .ico,.val-icon .ico,
+.an-icon .ico,.dn-icon .ico,.rt-icon .ico,.tfa-method-icon .ico,.upload-icon .ico,.notif-icon .ico,.palette-icon .ico{stroke:url(#ico-gloss)}
+#ico-gloss .g1{stop-color:#3fc283}
+#ico-gloss .g2{stop-color:#14663b}
+html[data-theme="dark"] #ico-gloss .g1{stop-color:#8ee8b8}
+html[data-theme="dark"] #ico-gloss .g2{stop-color:#2ea06a}
+
+/* Logo: a glossy green jewel */
+.logo-icon{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.35) 0%,rgba(255,255,255,.08) 46%,rgba(255,255,255,0) 54%),linear-gradient(160deg,#2fae6e 0%,#146a3c 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 4px rgba(0,0,0,.15),0 6px 14px -6px rgba(26,122,74,.6)}
+
+/* ---------- Dark showcase sections: glass panels and a soft top light ---------- */
+.cats-bg,.cta-box,.shop-hero,.about-hero,.wallet-balance-card,.purchase-coupon-card{
+  background-image:radial-gradient(120% 70% at 50% -10%,rgba(255,255,255,.10),transparent 60%)}
+.cat-pill{background-image:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02));box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 10px 24px -14px rgba(0,0,0,.6)}
+.cat-pill:hover{background-image:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04))}
+.wbc-actions .btn{background-image:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.trust-strip{background-image:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,0))}
+html[data-theme="dark"] .trust-strip{background-image:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0))}
+
+/* ---------- Inputs: a faint inner glass ---------- */
+.form-input,.form-select,.form-textarea,.shop-search-row input{background-image:linear-gradient(180deg,rgba(17,26,20,.025),rgba(17,26,20,0) 40%);box-shadow:inset 0 1px 2px rgba(17,26,20,.04)}
+
+@media (prefers-reduced-motion:reduce){
+  .coupon-card:hover,.reco-card:hover,.wallet-coupon:hover{animation:none !important}
+}

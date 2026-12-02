@@ -8,23 +8,23 @@
     </div>
   </div>
   <div class="shop-search-row">
-    <input type="text" id="shop-search-input" placeholder="🔍  Search by brand, category or discount..." oninput="renderShopDebounced()" aria-label="Search coupons">
+    <input type="text" id="shop-search-input" placeholder="Search by brand, category or discount..." oninput="renderShopDebounced()" aria-label="Search coupons">
   </div>
   <div class="shop-bar">
     <button class="filter-btn active" data-filter="All" onclick="setFilter('All',this)">All</button>
-    <button class="filter-btn" data-filter="Food" onclick="setFilter('Food',this)">🍕 Food</button>
-    <button class="filter-btn" data-filter="E-Commerce" onclick="setFilter('E-Commerce',this)">🛒 E-Commerce</button>
-    <button class="filter-btn" data-filter="Subscription" onclick="setFilter('Subscription',this)">📱 Subscriptions</button>
-    <button class="filter-btn" data-filter="Travel" onclick="setFilter('Travel',this)">✈️ Travel</button>
-    <button class="filter-btn" data-filter="Health" onclick="setFilter('Health',this)">💊 Health</button>
-    <button class="filter-btn" data-filter="Gaming" onclick="setFilter('Gaming',this)">🎮 Gaming</button>
-    <button class="filter-btn" data-filter="Fashion" onclick="setFilter('Fashion',this)">👗 Fashion</button>
-    <button class="filter-btn" data-filter="Education" onclick="setFilter('Education',this)">🎓 Education</button>
-    <button class="filter-btn" data-filter="Other" onclick="setFilter('Other',this)">🎟 Other</button>
+    <button class="filter-btn" data-filter="Food" onclick="setFilter('Food',this)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-food"/></svg> Food</button>
+    <button class="filter-btn" data-filter="E-Commerce" onclick="setFilter('E-Commerce',this)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bag"/></svg> E-Commerce</button>
+    <button class="filter-btn" data-filter="Subscription" onclick="setFilter('Subscription',this)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-play"/></svg> Subscriptions</button>
+    <button class="filter-btn" data-filter="Travel" onclick="setFilter('Travel',this)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-luggage"/></svg> Travel</button>
+    <button class="filter-btn" data-filter="Health" onclick="setFilter('Health',this)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-health"/></svg> Health</button>
+    <button class="filter-btn" data-filter="Gaming" onclick="setFilter('Gaming',this)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-gamepad"/></svg> Gaming</button>
+    <button class="filter-btn" data-filter="Fashion" onclick="setFilter('Fashion',this)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-shirt"/></svg> Fashion</button>
+    <button class="filter-btn" data-filter="Education" onclick="setFilter('Education',this)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-cap"/></svg> Education</button>
+    <button class="filter-btn" data-filter="Other" onclick="setFilter('Other',this)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ticket"/></svg> Other</button>
   </div>
   <div class="shop-grid-wrap">
     <div class="reco-wrap" id="reco-wrap" hidden>
-      <div class="reco-title">✨ Recommended for you</div>
+      <div class="reco-title"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-sparkle"/></svg> Recommended for you</div>
       <div class="reco-row" id="reco-row"></div>
     </div>
     <div class="coupon-card-grid" id="shop-grid"></div>

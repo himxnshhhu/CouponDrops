@@ -3,7 +3,7 @@
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="swap-modal-title">
     <div class="modal-header">
       <div class="modal-title" id="swap-modal-title">Select Coupon</div>
-      <button class="modal-close" onclick="closeSwapModal()" aria-label="Close">✕</button>
+      <button class="modal-close" onclick="closeSwapModal()" aria-label="Close"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
     </div>
     <div id="swap-modal-list" class="swap-list"></div>
   </div>
@@ -14,7 +14,7 @@
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="app-modal-title">
     <div class="modal-header">
       <div class="modal-title" id="app-modal-title"></div>
-      <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+      <button class="modal-close" onclick="closeModal()" aria-label="Close"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
     </div>
     <div id="app-modal-body"></div>
   </div>
@@ -23,7 +23,7 @@
 <!-- ===== COMMAND PALETTE (Ctrl+K) ===== -->
 <div class="palette-overlay" id="palette">
   <div class="palette-box" role="dialog" aria-modal="true" aria-label="Quick search">
-    <div class="palette-search">🔍<input id="palette-input" type="text" placeholder="Search pages and coupons…" autocomplete="off" aria-label="Search pages and coupons"><kbd>Esc</kbd></div>
+    <div class="palette-search"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><input id="palette-input" type="text" placeholder="Search pages and coupons…" autocomplete="off" aria-label="Search pages and coupons"><kbd>Esc</kbd></div>
     <div class="palette-list" id="palette-list" role="listbox"></div>
     <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open</span><span><kbd>Ctrl</kbd><kbd>K</kbd> toggle</span></div>
   </div>
@@ -31,9 +31,9 @@
 
 <!-- ===== MOBILE BOTTOM NAV (≤600px) ===== -->
 <div class="bottom-nav" role="navigation" aria-label="Primary">
-  <a id="bnav-home" onclick="showPage('home')"><span>🏠</span>Home</a>
-  <a id="bnav-shop" onclick="showPage('shop')"><span>🛒</span>Shop</a>
-  <a id="bnav-swap" onclick="showPage('swap')"><span>🔄</span>Swap</a>
-  <a id="bnav-wallet" onclick="showPage('wallet')"><span>👛</span>Wallet</a>
-  <a id="bnav-dashboard" onclick="showPage('dashboard')"><span>📊</span>Stats</a>
+  <a id="bnav-home" onclick="showPage('home')"><span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-home"/></svg></span>Home</a>
+  <a id="bnav-shop" onclick="showPage('shop')"><span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bag"/></svg></span>Shop</a>
+  <a id="bnav-swap" onclick="showPage('swap')"><span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-swap"/></svg></span>Swap</a>
+  <a id="bnav-wallet" onclick="showPage('wallet')"><span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-wallet"/></svg></span>Wallet</a>
+  <a id="bnav-dashboard" onclick="showPage('dashboard')"><span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg></span>Stats</a>
 </div>

@@ -10,9 +10,10 @@ import { showToast } from '../utils/toast.js';
 import { refreshUser } from '../session.js';
 import { loadWallet } from './wallet.js';
 import { celebrate } from './motion.js';
+import { ico, catIcon } from '../utils/icons.js';
 
 const EMPTY_CART =
-  `<div class="empty-cart"><div class="empty-icon">🛒</div><h3 style="font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--dark);margin-bottom:8px">Your cart is empty</h3><p style="margin-bottom:24px;font-size:14px">Browse coupons and add them to your cart.</p><button class="btn btn-primary" onclick="showPage('shop')">Browse Coupons →</button></div>`;
+  `<div class="empty-cart"><div class="empty-icon">${ico('cart')}</div><h3 style="font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--dark);margin-bottom:8px">Your cart is empty</h3><p style="margin-bottom:24px;font-size:14px">Browse coupons and add them to your cart.</p><button class="btn btn-primary" onclick="showPage('shop')">Browse Coupons →</button></div>`;
 
 function setCart(cart) {
   state.cart = cart;
@@ -76,7 +77,7 @@ export async function renderCart() {
               <div class="cart-item-sub">${esc(c.cat)} · ${c.available ? `Expires ${esc(c.exp)}` : 'No longer available'}</div>
             </div>
             <div class="cart-item-price">${c.cost} pts</div>
-            <button class="cart-remove" onclick="removeFromCart(${c.id})" aria-label="Remove ${esc(c.brand)} from cart">✕</button>
+            <button class="cart-remove" onclick="removeFromCart(${c.id})" aria-label="Remove ${esc(c.brand)} from cart">${ico('x')}</button>
           </div>`).join('')}
         </div>
       </div>
@@ -89,7 +90,7 @@ export async function renderCart() {
         <button class="btn btn-primary btn-full" style="margin-top:18px;font-size:15px;padding:13px" onclick="checkoutCart(this)"${short ? ' disabled' : ''}>Checkout · ${total} pts →</button>
         ${short ? `<div style="font-size:12px;color:var(--danger);text-align:center;margin-top:8px">You need ${total - balance} more pts. Remove an item or earn points by uploading coupons.</div>` : ''}
         <button class="btn btn-outline btn-full" style="margin-top:10px" onclick="showPage('shop')">Continue Shopping</button>
-        <div style="font-size:12px;color:var(--muted);text-align:center;margin-top:14px">🔐 All codes revealed after checkout</div>
+        <div style="font-size:12px;color:var(--muted);text-align:center;margin-top:14px">${ico('lock')} All codes revealed after checkout</div>
       </div>
     </div>`;
 }

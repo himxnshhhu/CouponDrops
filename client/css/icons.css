@@ -1,0 +1,35 @@
+/* ==========================================================================
+   Minimal line icons (js/utils/icons.js). Icons take the text colour of the
+   element they sit in, so each icon tile below just sets a colour.
+   ========================================================================== */
+.ico{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.2em;flex-shrink:0;fill:none;stroke:currentColor;overflow:visible}
+button .ico,.btn .ico,a .ico,.dd-nav .ico,.filter-btn .ico{margin-right:.15em}
+.btn .ico{width:1.1em;height:1.1em}
+
+/* Brand tiles and logo */
+.logo-icon{color:#fff}
+.logo-icon .ico{width:1.15em;height:1.15em;margin:0}
+
+/* Icon tiles: soft brand-green line icons */
+.step-icon,.cc-icon,.team-avatar,.trust-icon,.an-icon,.dn-icon{color:var(--green)}
+.step-icon .ico,.cc-icon .ico,.trust-icon .ico,.team-avatar .ico{margin:0}
+.cat-emoji{color:var(--green-mid);display:inline-flex}
+.ds-icon,.ws-icon,.val-icon,.rt-icon,.tfa-method-icon,.upload-icon,.palette-icon{color:var(--green)}
+.empty-icon{color:var(--muted)}
+.notif-icon{color:var(--green)}
+.chat-fab-icon,.chat-avatar{color:#fff;display:inline-flex}
+.chat-icon-btn .ico,.chat-send .ico{margin:0}
+.chat-send .ico{width:1em;height:1em}
+
+/* Mobile tab bar: thin icons above the label */
+.bottom-nav a > span{display:flex;justify-content:center;font-size:21px;line-height:1}
+.bottom-nav a > span .ico{margin:0}
+
+/* Dark mode: slightly brighter strokes on dark surfaces */
+html[data-theme="dark"] .step-icon,
+html[data-theme="dark"] .cc-icon,
+html[data-theme="dark"] .trust-icon,
+html[data-theme="dark"] .ds-icon,
+html[data-theme="dark"] .ws-icon,
+html[data-theme="dark"] .val-icon,
+html[data-theme="dark"] .notif-icon{color:var(--green-mid)}

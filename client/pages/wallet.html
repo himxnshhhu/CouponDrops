@@ -15,21 +15,21 @@
         <div class="wbc-sub" id="wallet-inr-display">≈ ₹246 redeemable value</div>
       </div>
       <div class="wbc-actions">
-        <button class="btn" onclick="openWithdraw()">🏦 Withdraw</button>
-        <button class="btn" onclick="showPage('swap')">🔄 Swap</button>
-        <button class="btn" onclick="showPage('shop')">🛒 Buy More</button>
+        <button class="btn" onclick="openWithdraw()"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bank"/></svg> Withdraw</button>
+        <button class="btn" onclick="showPage('swap')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-swap"/></svg> Swap</button>
+        <button class="btn" onclick="showPage('shop')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bag"/></svg> Buy More</button>
       </div>
     </div>
     <div class="wallet-grid">
-      <div class="wallet-stat"><div class="ws-icon">🎟</div><div class="ws-val" id="wallet-coupon-count">0</div><div class="ws-label">Coupons in wallet</div></div>
-      <div class="wallet-stat"><div class="ws-icon">💸</div><div class="ws-val" id="wallet-saved">₹1,840</div><div class="ws-label">Total saved this month</div></div>
-      <div class="wallet-stat"><div class="ws-icon">📤</div><div class="ws-val" id="wallet-uploads">3</div><div class="ws-label">Coupons uploaded</div></div>
-      <div class="wallet-stat"><div class="ws-icon">⭐</div><div class="ws-val" id="wallet-trust">Trust: 87</div><div class="ws-label">Your trust score</div></div>
+      <div class="wallet-stat"><div class="ws-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ticket"/></svg></div><div class="ws-val" id="wallet-coupon-count">0</div><div class="ws-label">Coupons in wallet</div></div>
+      <div class="wallet-stat"><div class="ws-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-cash"/></svg></div><div class="ws-val" id="wallet-saved">₹1,840</div><div class="ws-label">Total saved this month</div></div>
+      <div class="wallet-stat"><div class="ws-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-upload"/></svg></div><div class="ws-val" id="wallet-uploads">3</div><div class="ws-label">Coupons uploaded</div></div>
+      <div class="wallet-stat"><div class="ws-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></div><div class="ws-val" id="wallet-trust">Trust: 87</div><div class="ws-label">Your trust score</div></div>
     </div>
     <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--dark);margin-bottom:16px">Your Coupons</div>
     <div id="wallet-coupons-container">
       <div style="text-align:center;padding:60px 20px;color:var(--muted)">
-        <div style="font-size:48px;margin-bottom:12px">👛</div>
+        <div style="font-size:48px;margin-bottom:12px"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-wallet"/></svg></div>
         <h3 style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--dark);margin-bottom:8px">Your wallet is empty</h3>
         <p style="margin-bottom:20px;font-size:14px">Purchase coupons from the shop to see them here.</p>
         <button class="btn btn-primary" onclick="showPage('shop')">Browse Coupons →</button>

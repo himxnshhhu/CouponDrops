@@ -5,16 +5,17 @@
 import { DELETE, GET, POST, apiUrl, authHeaders, isRemoteApi } from '../api.js';
 import { byId, esc, qsa, timeAgo, withBusy } from '../utils/helpers.js';
 import { showToast } from '../utils/toast.js';
+import { ico, catIcon } from '../utils/icons.js';
 
 let tab = 'uploads';
 
 const STAT_CARDS = [
-  ['👥', 'users', 'Members'],
-  ['🎟', 'activeCoupons', 'Active coupons'],
-  ['🛒', 'purchases', 'Purchases'],
-  ['🔄', 'swaps', 'Swaps'],
-  ['⭐', 'pointsInCirculation', 'Points in circulation'],
-  ['🤖', 'chatMessages', 'DropBot questions'],
+  ['users', 'users', 'Members'],
+  ['ticket', 'activeCoupons', 'Active coupons'],
+  ['cart', 'purchases', 'Purchases'],
+  ['swap', 'swaps', 'Swaps'],
+  ['star', 'pointsInCirculation', 'Points in circulation'],
+  ['bot', 'chatMessages', 'DropBot questions'],
 ];
 
 const pill = (text, cls = 'badge-green') => `<span class="badge ${cls}">${esc(text)}</span>`;
@@ -23,7 +24,7 @@ const statusPill = s => pill(s, { pending: 'badge-gold', open: 'badge-gold', req
 export async function initConsole() {
   const { stats } = await GET('/admin/overview');
   byId('console-stats').innerHTML = STAT_CARDS.map(([icon, key, label]) =>
-    `<div class="ds-card"><div class="ds-icon">${icon}</div><div class="ds-val">${Number(stats[key]).toLocaleString('en-IN')}</div><div class="ds-label">${label}</div></div>`).join('');
+    `<div class="ds-card"><div class="ds-icon">${ico(icon)}</div><div class="ds-val">${Number(stats[key]).toLocaleString('en-IN')}</div><div class="ds-label">${label}</div></div>`).join('');
   const badge = (id, n) => { const el = byId(id); el.textContent = n || ''; el.hidden = !n; };
   badge('cb-uploads', stats.pendingUploads);
   badge('cb-reports', stats.openReports);
@@ -56,7 +57,7 @@ async function renderTab() {
           <div style="flex:1;min-width:0">
             <div class="cart-item-name">${esc(u.brand)} · ${esc(u.disc)} ${pill(u.cat, 'badge-blue')}</div>
             <div class="cart-item-sub">by @${esc(u.username)} · trust ${u.trust} · expires ${esc(u.exp)} · ${u.cost} pts / ${u.pts} value · ${timeAgo(u.created_at)}</div>
-            ${u.flags.length ? `<div class="console-flag">⚠️ ${u.flags.map(esc).join(' · ')}</div>` : ''}
+            ${u.flags.length ? `<div class="console-flag">${ico('alert')} ${u.flags.map(esc).join(' · ')}</div>` : ''}
           </div>
           ${actions(btn('Approve', `moderate('uploads',${u.id},'approve',this)`) + btn('Reject', `moderate('uploads',${u.id},'reject',this)`, 'btn-outline'))}
         </div>`).join('') : empty('No uploads waiting for review 🎉');
@@ -78,7 +79,7 @@ async function renderTab() {
           <div style="flex:1;min-width:0">
             <div class="cart-item-name">${esc(k.full_name)} (@${esc(k.username)}) ${statusPill(k.status)}</div>
             <div class="cart-item-sub">${esc(k.doc_type)} ••${esc(k.doc_last4)} · ${esc(k.bank_name)} ••${esc(k.bank_acc_last4)} · ${esc(k.ifsc)} · DOB ${esc(k.dob)} · ${timeAgo(k.created_at)}</div>
-            <div class="console-docs">${k.documents.length ? k.documents.map(d => `<a href="#" onclick="openKycDoc(${d.id});return false">📎 ${esc(d.side)} (${Math.round(d.size_bytes / 1024)} KB)</a>`).join('') : '<span>No files (seeded demo submission)</span>'}</div>
+            <div class="console-docs">${k.documents.length ? k.documents.map(d => `<a href="#" onclick="openKycDoc(${d.id});return false">${ico('paperclip')} ${esc(d.side)} (${Math.round(d.size_bytes / 1024)} KB)</a>`).join('') : '<span>No files (seeded demo submission)</span>'}</div>
           </div>
           ${k.status === 'pending' ? actions(btn('Approve', `moderate('kyc',${k.id},'approve',this)`) + btn('Reject', `moderate('kyc',${k.id},'reject',this)`, 'btn-outline')) : ''}
         </div>`).join('') : empty('No KYC submissions.');

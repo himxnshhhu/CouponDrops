@@ -12,14 +12,15 @@ import { refreshUser } from '../session.js';
 import { loadWallet } from './wallet.js';
 import { loadCatalogue } from './shop.js';
 import { celebrate } from './motion.js';
+import { ico, catIcon } from '../utils/icons.js';
 
 const PLACEHOLDER = {
-  offer: '<div style="font-size:36px;margin-bottom:10px">🎟</div><div style="font-weight:600;font-size:15px;color:var(--dark);margin-bottom:4px">Select a coupon to offer</div><div style="font-size:13px;color:var(--muted)">Pick from your wallet</div>',
-  want: '<div style="font-size:36px;margin-bottom:10px">🔍</div><div style="font-weight:600;font-size:15px;color:var(--dark);margin-bottom:4px">Choose what you want</div><div style="font-size:13px;color:var(--muted)">Browse available swaps</div>',
+  offer: '<div style="font-size:36px;margin-bottom:10px;color:var(--green)">' + ico('ticket') + '</div><div style="font-weight:600;font-size:15px;color:var(--dark);margin-bottom:4px">Select a coupon to offer</div><div style="font-size:13px;color:var(--muted)">Pick from your wallet</div>',
+  want: '<div style="font-size:36px;margin-bottom:10px;color:var(--green)">' + ico('search') + '</div><div style="font-weight:600;font-size:15px;color:var(--dark);margin-bottom:4px">Choose what you want</div><div style="font-size:13px;color:var(--muted)">Browse available swaps</div>',
 };
 
 const EMPTY_OFFER_POOL =
-  '<div style="text-align:center;padding:40px;color:var(--muted)"><div style="font-size:36px;margin-bottom:10px">👛</div><p>No coupons in wallet.<br>Buy some first!</p><button class="btn btn-primary" style="margin-top:14px" onclick="closeSwapModal();showPage(\'shop\')">Browse Shop</button></div>';
+  '<div style="text-align:center;padding:40px;color:var(--muted)"><div style="font-size:36px;margin-bottom:10px;color:var(--muted)">' + ico('wallet') + '</div><p>No coupons in wallet.<br>Buy some first!</p><button class="btn btn-primary" style="margin-top:14px" onclick="closeSwapModal();showPage(\'shop\')">Browse Shop</button></div>';
 
 const selectionTemplate = c =>
   `<div class="swap-item-icon" style="font-size:32px;margin-bottom:8px">${esc(c.icon)}</div><div style="font-weight:700;font-size:15px;color:var(--dark);margin-bottom:4px">${esc(c.brand)}</div><div style="font-size:13px;color:var(--muted)">${esc(c.disc)}</div><span class="badge badge-green" style="margin-top:8px">${c.pts} pts</span>`;
@@ -145,7 +146,7 @@ export function renderLiveFeed(highlightFirst = false) {
   if (!list) return;
   list.innerHTML = feedItems.map((item, i) => `
     <div class="feed-item${highlightFirst && i === 0 ? ' is-new' : ''}">
-      <span style="font-size:16px">🔄</span>
+      <span style="font-size:16px">${ico('swap')}</span>
       <span style="flex:1">${esc(item.msg)}</span>
       <span style="font-size:11px">${timeAgo(item.createdAt)}</span>
     </div>`).join('');

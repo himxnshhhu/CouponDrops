@@ -8,6 +8,7 @@ import { showPage, currentPage } from './navigation.js';
 import { byId, qsa } from './utils/helpers.js';
 import { showToast } from './utils/toast.js';
 import { applyTheme } from './modules/theme.js';
+import { ico } from './utils/icons.js';
 
 const listeners = new Set();
 /** Run `fn(user)` whenever the user logs in or out. */
@@ -48,11 +49,11 @@ function renderAuthUi() {
     avatar.title = `@${u.username} · ${u.points} pts`;
   }
   const sideAvatar = byId('admin-sidebar-avatar');
-  if (sideAvatar && u) sideAvatar.innerHTML = u.avatarUrl ? `<img src="${u.avatarUrl}" alt="">` : '👤';
+  if (sideAvatar && u) sideAvatar.innerHTML = u.avatarUrl ? `<img src="${u.avatarUrl}" alt="">` : ico('user');
   const name = byId('admin-sidebar-name');
   if (name && u) name.textContent = `${u.firstName} ${u.lastName}`;
   const role = byId('admin-sidebar-role');
-  if (role && u) role.textContent = `${u.role === 'admin' ? 'Admin' : 'Member'} · ${u.kycStatus === 'approved' ? 'Verified ✅' : 'KYC ' + u.kycStatus}`;
+  if (role && u) role.textContent = `${u.role === 'admin' ? 'Admin' : 'Member'} · ${u.kycStatus === 'approved' ? 'Verified' : 'KYC ' + u.kycStatus}`;
 }
 
 /** Refresh the cached profile (points, trust score…) after an action. */

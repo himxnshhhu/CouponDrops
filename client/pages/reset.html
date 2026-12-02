@@ -2,7 +2,7 @@
 <div class="page" id="page-reset">
   <div class="auth-page">
     <div class="auth-card">
-      <div class="auth-logo"><div class="logo-icon" style="width:48px;height:48px;font-size:22px;margin:0 auto">🔑</div></div>
+      <div class="auth-logo"><div class="logo-icon" style="width:48px;height:48px;font-size:22px;margin:0 auto"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-key"/></svg></div></div>
 
       <!-- Ask for a reset link -->
       <div id="reset-request">
@@ -11,7 +11,7 @@
         <div class="form-group"><label class="form-label">Email Address <span class="req">*</span></label><input class="form-input" type="email" id="reset-email" placeholder="you@example.com" autocomplete="email"></div>
         <button class="btn btn-primary btn-full" style="font-size:15px;padding:13px" onclick="requestReset(this)">Send reset link →</button>
         <div class="reset-note" id="reset-sent" hidden>
-          ✉️ If an account exists for that email, a reset link is on its way. It expires in 30 minutes.
+          <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg> If an account exists for that email, a reset link is on its way. It expires in 30 minutes.
           <span class="reset-dev">Demo note: no email service is connected, so the link is printed in the server terminal and shown in Admin Console → Emails.</span>
         </div>
         <div class="auth-footer"><a onclick="showPage('login')">← Back to sign in</a></div>
@@ -23,7 +23,7 @@
         <div class="auth-sub">Use at least 8 characters with letters and numbers. Other devices will be signed out.</div>
         <div class="form-group">
           <label class="form-label">New Password <span class="req">*</span></label>
-          <div class="password-wrap"><input class="form-input" type="password" id="reset-pw" minlength="8" placeholder="Min. 8 characters" autocomplete="new-password"><button class="password-toggle" onclick="togglePw('reset-pw',this)" aria-label="Show password">👁</button></div>
+          <div class="password-wrap"><input class="form-input" type="password" id="reset-pw" minlength="8" placeholder="Min. 8 characters" autocomplete="new-password"><button class="password-toggle" onclick="togglePw('reset-pw',this)" aria-label="Show password"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg></button></div>
         </div>
         <div class="form-group">
           <label class="form-label">Confirm New Password <span class="req">*</span></label>

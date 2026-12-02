@@ -36,8 +36,8 @@
         <div class="form-group"><label class="form-label">Document Type <span class="req">*</span></label><select data-field="docType" class="form-select"><option value="">Select document</option><option>Aadhaar Card</option><option>PAN Card</option><option>Passport</option><option>Voter ID</option><option>Driving Licence</option></select></div>
         <div class="form-group"><label class="form-label">Document Number <span class="req">*</span></label><input data-field="docNumber" class="form-input" type="text" placeholder="Enter document number"></div>
         <div class="form-row">
-          <div class="form-group"><label class="form-label">Front Side <span class="req">*</span></label><div class="upload-box" data-side="front" onclick="pickKycFile(this)"><div class="upload-icon">📄</div><div class="upload-title">Upload front</div><div class="upload-sub">JPG, PNG or PDF · Max 5MB</div></div></div>
-          <div class="form-group"><label class="form-label">Back Side</label><div class="upload-box" data-side="back" onclick="pickKycFile(this)"><div class="upload-icon">📄</div><div class="upload-title">Upload back</div><div class="upload-sub">JPG, PNG or PDF · Max 5MB</div></div></div>
+          <div class="form-group"><label class="form-label">Front Side <span class="req">*</span></label><div class="upload-box" data-side="front" onclick="pickKycFile(this)"><div class="upload-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-file"/></svg></div><div class="upload-title">Upload front</div><div class="upload-sub">JPG, PNG or PDF · Max 5MB</div></div></div>
+          <div class="form-group"><label class="form-label">Back Side</label><div class="upload-box" data-side="back" onclick="pickKycFile(this)"><div class="upload-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-file"/></svg></div><div class="upload-title">Upload back</div><div class="upload-sub">JPG, PNG or PDF · Max 5MB</div></div></div>
         </div>
         <div style="display:flex;gap:12px;margin-top:4px">
           <button class="btn btn-outline" onclick="kycNext(1)" style="flex:1">← Back</button>
@@ -52,25 +52,25 @@
             <video id="selfie-video" playsinline muted hidden></video>
             <img id="selfie-img" alt="Your selfie" hidden>
             <div class="selfie-placeholder" id="selfie-placeholder">
-              <div style="font-size:40px;margin-bottom:10px">🤳</div>
+              <div style="font-size:40px;margin-bottom:10px"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-camera"/></svg></div>
               <div style="font-size:14px;color:var(--muted);margin-bottom:14px">Camera preview</div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
-                <button class="btn btn-primary btn-sm" onclick="startSelfieCamera(this)">📷 Start camera</button>
+                <button class="btn btn-primary btn-sm" onclick="startSelfieCamera(this)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-camera"/></svg> Start camera</button>
                 <button class="btn btn-outline btn-sm" onclick="uploadSelfie()">Upload a photo</button>
               </div>
             </div>
           </div>
           <div class="selfie-actions" id="selfie-actions" hidden>
-            <button class="btn btn-outline btn-sm" onclick="retakeSelfie()">↺ Retake</button>
+            <button class="btn btn-outline btn-sm" onclick="retakeSelfie()"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-rotate"/></svg> Retake</button>
           </div>
         </div>
         <div style="background:var(--green-light);border:1px solid #c2dfd0;border-radius:10px;padding:14px 16px;margin-bottom:20px">
-          <div style="font-size:13px;font-weight:600;color:var(--green);margin-bottom:6px">📸 Tips for a good selfie:</div>
+          <div style="font-size:13px;font-weight:600;color:var(--green);margin-bottom:6px"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-camera"/></svg> Tips for a good selfie:</div>
           <ul style="font-size:12px;color:var(--muted);padding-left:16px;line-height:1.9;font-weight:300"><li>Good lighting, avoid backlighting</li><li>Face fully visible, no sunglasses or hats</li><li>Hold your ID clearly next to your face</li></ul>
         </div>
         <div style="display:flex;gap:12px">
           <button class="btn btn-outline" onclick="kycNext(2)" style="flex:1">← Back</button>
-          <button class="btn btn-primary" id="selfie-continue" onclick="captureSelfieAndContinue(this)" style="flex:2;font-size:15px;padding:12px">📷 Capture &amp; Continue</button>
+          <button class="btn btn-primary" id="selfie-continue" onclick="captureSelfieAndContinue(this)" style="flex:2;font-size:15px;padding:12px"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-camera"/></svg> Capture &amp; Continue</button>
         </div>
       </div>
       <div class="kyc-panel" id="kpanel-4">
@@ -83,7 +83,7 @@
           <div class="form-group"><label class="form-label">IFSC Code <span class="req">*</span></label><input data-field="ifsc" class="form-input" type="text" placeholder="e.g. SBIN0001234" style="text-transform:uppercase"></div>
           <div class="form-group"><label class="form-label">Bank Name <span class="req">*</span></label><input data-field="bankName" class="form-input" type="text" placeholder="e.g. State Bank of India"></div>
         </div>
-        <div style="background:var(--gold-light);border:1px solid #f0d9a8;border-radius:10px;padding:12px 16px;margin-bottom:20px;font-size:13px;color:#b07a10">🔒 Your bank details are encrypted with AES-256 and never shared with third parties.</div>
+        <div style="background:var(--gold-light);border:1px solid #f0d9a8;border-radius:10px;padding:12px 16px;margin-bottom:20px;font-size:13px;color:#b07a10"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg> Your bank details are encrypted with AES-256 and never shared with third parties.</div>
         <div style="display:flex;gap:12px">
           <button class="btn btn-outline" onclick="kycNext(3)" style="flex:1">← Back</button>
           <button class="btn btn-primary" onclick="kycSubmit(this)" style="flex:2;font-size:15px;padding:12px">Submit KYC →</button>
@@ -91,7 +91,7 @@
       </div>
       <div class="kyc-panel" id="kpanel-5">
         <div style="text-align:center;padding:20px 0">
-          <div class="success-icon-wrap">✅</div>
+          <div class="success-icon-wrap"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg></div>
           <h2 id="kyc-done-title" style="font-family:var(--font-display);font-size:24px;font-weight:800;color:var(--dark);margin-bottom:10px">KYC Submitted!</h2>
           <p style="color:var(--muted);font-size:15px;line-height:1.7;font-weight:300;max-width:380px;margin:0 auto 28px" id="kyc-done-text">Verification under review. We'll notify you within 24–48 hours.</p>
           <button class="btn btn-primary btn-full" style="font-size:15px;padding:13px" onclick="showPage('shop')">Browse Coupons →</button>

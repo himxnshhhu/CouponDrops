@@ -9,24 +9,25 @@ import { loadCatalogue } from './shop.js';
 import { openPurchase } from './purchase.js';
 import { toggleTheme } from './theme.js';
 import { openChat } from './chatbot.js';
+import { ico, catIcon } from '../utils/icons.js';
 
 const PAGES = [
-  ['🏠', 'Home', () => showPage('home')],
-  ['🛒', 'Shop: browse coupons', () => showPage('shop')],
-  ['🔄', 'Swap coupons', () => showPage('swap')],
-  ['🧺', 'Cart', () => showPage('cart')],
-  ['👛', 'Wallet', () => showPage('wallet')],
-  ['📊', 'Dashboard', () => showPage('dashboard')],
-  ['📤', 'Upload a coupon', () => showPage('upload')],
-  ['🔐', 'KYC verification', () => showPage('kyc')],
-  ['🚩', 'Report an issue', () => showPage('report')],
-  ['⚙️', 'Settings', () => showPage('admin')],
-  ['🛠️', 'Admin console', () => showPage('console'), 'admin'],
-  ['🤖', 'Ask DropBot', () => openChat()],
-  ['🌗', 'Toggle dark mode', () => toggleTheme()],
-  ['ℹ️', 'About us', () => showPage('about')],
-  ['🛡️', 'Privacy policy', () => showPage('privacy')],
-  ['📋', 'Terms of use', () => showPage('terms')],
+  ['home', 'Home', () => showPage('home')],
+  ['bag', 'Shop: browse coupons', () => showPage('shop')],
+  ['swap', 'Swap coupons', () => showPage('swap')],
+  ['cart', 'Cart', () => showPage('cart')],
+  ['wallet', 'Wallet', () => showPage('wallet')],
+  ['chart', 'Dashboard', () => showPage('dashboard')],
+  ['upload', 'Upload a coupon', () => showPage('upload')],
+  ['lock', 'KYC verification', () => showPage('kyc')],
+  ['flag', 'Report an issue', () => showPage('report')],
+  ['sliders', 'Settings', () => showPage('admin')],
+  ['wrench', 'Admin console', () => showPage('console'), 'admin'],
+  ['bot', 'Ask DropBot', () => openChat()],
+  ['contrast', 'Toggle dark mode', () => toggleTheme()],
+  ['info', 'About us', () => showPage('about')],
+  ['shield', 'Privacy policy', () => showPage('privacy')],
+  ['clipboard', 'Terms of use', () => showPage('terms')],
 ];
 
 let results = [];
@@ -35,10 +36,10 @@ let index = 0;
 function search(q) {
   const query = q.trim().toLowerCase();
   const pages = PAGES.filter(p => (!p[3] || state.user?.role === p[3]) && p[1].toLowerCase().includes(query))
-    .map(([icon, label, run]) => ({ icon, label, hint: 'Page', run }));
+    .map(([icon, label, run]) => ({ icon: ico(icon), label, hint: 'Page', run }));
   const coupons = state.coupons.filter(c => !query || `${c.brand} ${c.cat} ${c.disc}`.toLowerCase().includes(query))
     .slice(0, query ? 8 : 4)
-    .map(c => ({ icon: c.icon, label: `${c.brand} · ${c.disc}`, hint: `${c.cost} pts`, run: () => openPurchase(c.id) }));
+    .map(c => ({ icon: catIcon(c.cat), label: `${c.brand} · ${c.disc}`, hint: `${c.cost} pts`, run: () => openPurchase(c.id) }));
   return [...pages, ...coupons].slice(0, 12);
 }
 
@@ -46,7 +47,7 @@ function render() {
   const list = byId('palette-list');
   list.innerHTML = results.length ? results.map((r, i) => `
     <div class="palette-item${i === index ? ' is-active' : ''}" onmousemove="paletteHover(${i})" onclick="paletteRun(${i})" role="option" aria-selected="${i === index}">
-      <span class="palette-icon">${esc(r.icon)}</span><span class="palette-label">${esc(r.label)}</span><span class="palette-hint">${esc(r.hint)}</span>
+      <span class="palette-icon">${r.icon}</span><span class="palette-label">${esc(r.label)}</span><span class="palette-hint">${esc(r.hint)}</span>
     </div>`).join('') : '<div class="palette-empty">No matches</div>';
   list.querySelector('.is-active')?.scrollIntoView({ block: 'nearest' });
 }

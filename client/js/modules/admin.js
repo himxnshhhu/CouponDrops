@@ -14,6 +14,7 @@ import { refreshUser, setUser } from '../session.js';
 import { showPage } from '../navigation.js';
 import { openModal, closeModal } from './modal.js';
 import { applyTheme } from './theme.js';
+import { ico, catIcon } from '../utils/icons.js';
 
 const section = id => byId('admin-' + id);
 
@@ -183,7 +184,7 @@ export function selectTFA(el) {
 /* ===== Profile photo ===== */
 function renderAvatar(u) {
   const photo = byId('profile-photo');
-  if (photo) photo.innerHTML = u.avatarUrl ? `<img src="${esc(u.avatarUrl)}" alt="Your profile photo">` : '👤';
+  if (photo) photo.innerHTML = u.avatarUrl ? `<img src="${esc(u.avatarUrl)}" alt="Your profile photo">` : ico('user');
   const remove = byId('remove-photo-btn');
   if (remove) remove.hidden = !u.avatarUrl;
 }
@@ -261,7 +262,7 @@ async function renderPaymentMethods() {
     const { methods } = await GET('/account/payment-methods');
     list.innerHTML = methods.length ? methods.map(m => `
       <div class="card" style="margin-bottom:14px;display:flex;align-items:center;gap:14px">
-        <div style="font-size:28px">${m.kind === 'card' ? '💳' : '🏦'}</div>
+        <div style="font-size:28px;color:var(--green)">${ico(m.kind === 'card' ? 'card' : 'bank')}</div>
         <div style="flex:1;min-width:0"><div style="font-weight:600;font-size:14px;color:var(--dark)">${esc(m.label)}</div><div style="font-size:12px;color:var(--muted)">${esc(m.detail)}</div></div>
         ${m.is_primary ? '<span class="badge badge-green">Primary</span>' : ''}
         <button class="btn btn-outline btn-sm" onclick="removePaymentMethod(${m.id},this)">Remove</button>

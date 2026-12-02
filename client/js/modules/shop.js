@@ -8,9 +8,10 @@ import { showPage } from '../navigation.js';
 import { byId, qsa, debounce } from '../utils/helpers.js';
 import { showToast } from '../utils/toast.js';
 import { couponCard, recoCard, skeletonCards } from '../components/templates.js';
+import { ico, catIcon } from '../utils/icons.js';
 
 const EMPTY_RESULTS =
-  '<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--muted)"><div style="font-size:48px;margin-bottom:12px">🔍</div><p>No coupons found.</p></div>';
+  '<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--muted)"><div style="font-size:48px;margin-bottom:12px;color:var(--muted)">' + ico('search') + '</div><p>No coupons found.</p></div>';
 
 let requestId = 0;
 
